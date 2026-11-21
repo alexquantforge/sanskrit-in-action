@@ -581,8 +581,8 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   ck(/Урок 17: Десятки 60–100/.test(win.document.getElementById('view-lesson17').textContent), 'слот 17 — Десятки 60–100');
   ck(/Урок 18: Животные Бхагаватам/.test(win.document.getElementById('view-lesson18').textContent), 'слот 18 — Животные Бхагаватам');
   ck(SAL.lessons.LAN.words.map(w => w.deva).join(' ') ===
-     'वृषभः खरः बकः अजगरः कृकलासः कच्छपः कुलीरः हरितः कृकलासः रक्तः कुलीरः पीतः कच्छपः',
-    'урок 18: десять существ, три из них с цветом — ' + SAL.lessons.LAN.words.map(w => w.deva).join(' '));
+     'वृषभः खरः बकः अजगरः कृकलासः कच्छपः कुलीरः रक्तः कुलीरः पीतः कच्छपः',
+    'урок 18: девять существ, два из них с цветом — ' + SAL.lessons.LAN.words.map(w => w.deva).join(' '));
   const w5list = SAL.lessons.L5.words.map(w => w.deva).join(' ');
   ck(w5list === 'एकः द्वौ त्रयः चत्वारः पञ्च',
     'урок 9: пять числительных мужского рода — ' + w5list);
@@ -5233,10 +5233,14 @@ console.log('\n===== Игры 8 и 9: ошибки по всем урокам ==
     const L = SAL.lessons[key];
     SAL.openLesson(key);
     SAL.do(key, 'setGame', 'typo');
-    SAL.do(key, 'restart', 'typo');
-    /* свой ключ памяти — иначе тест зависит от прошлых прогонов */
-    try { win.localStorage.removeItem('sal-typo-used-' + key); } catch (e) { }
     const G = () => L._st.g.typo;
+    /* свой ключ памяти — иначе тест зависит от прошлых прогонов.
+       Чистим ДО restart: prepareTypo успевает записать первый раунд в память,
+       и если стереть её после, это написание перестаёт считаться показанным
+       и может вернуться вторым кругом (редкий, но настоящий дубль). */
+    try { win.localStorage.removeItem('sal-typo-used-' + key); } catch (e) { }
+    if (G()) G().usedTypo = null;
+    SAL.do(key, 'restart', 'typo');
     G().usedTypo = null;
     const seen = [];
     let guard = 0;

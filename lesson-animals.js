@@ -1,5 +1,5 @@
 /**
- * LESSON 18 · पशवः · "Beasts of the Bhāgavata" (10 животных)
+ * LESSON 18 · पशवः · "Beasts of the Bhāgavata" (9 животных)
  * Cambridge CELTA / Direct Method PPP: Presentation → Practice → Production.
  *
  * Урок стоит сразу после «Десятков 60–100» (урок 17) и не вводит ни новых
@@ -8,11 +8,14 @@
  * из уроков 3–4.
  *
  *   वृषभः   «бык»            खरः   «осёл»             बकः    «цапля»
- *   अजगरः   «удав»           कृकलासः «ящерица»        कच्छपः  «черепаха»
- *   कुलीरः  «краб»           हरितः कृकलासः «зелёная ящерица»
- *   रक्तः कुलीरः «красный краб»
+ *   अजगरः   «удав»           कृकलासः «хамелеон»       कच्छपः  «черепаха»
+ *   कुलीरः  «краб»           रक्तः कुलीरः «красный краб»
+ *                             पीतः कच्छपः «жёлтая черепаха»
  *
- * Все десять существ — из Шримад-Бхагаватам (5-я песнь, «Бхагавата-вана»:
+ * Картинки — готовые рисунки из img/ (по одному WebP на существо),
+ * а не нарисованные кодом SVG.
+ *
+ * Все девять существ — из Шримад-Бхагаватам (5-я песнь, «Бхагавата-вана»:
  * वृṣabha, khara, baka, ajagara, kṛkalāsa, kacchapa, kulīra и другие).
  * Счёта животных в уроке нет — только слово и цвет.
  *
@@ -193,9 +196,16 @@ function anChunks(text) {
    3. СЛОВА
    Семь существ простыми словами и три словосочетания «цвет + животное».
    Цвета взяты из уроков 3–4: कपिश (бурый), कृष्ण (чёрный), रक्त (красный),
-   हरित (зелёный), पीत (жёлтый). Согласование — мужской род, : на конце:
-   हरितः कृकलासः, रक्तः कुलीरः.
+   रक्त (красный), पीत (жёлтый). Согласование — мужской род, : на конце:
+   रक्तः कुलीरः, पीतः कच्छपः.
    ========================================================================= */
+/* Готовая картинка из папки img/ (webp 512×512, кремовый фон #FFFBEB).
+   Движок вставляет значение как HTML, поэтому это обычный <img>;
+   размер задаёт .vocab-svg-box, картинка масштабируется вместе с ним. */
+function AN_IMG(name, alt) {
+  return '<img src="img/' + name + '.webp" alt="' + (alt || '') + '" loading="lazy" decoding="async">';
+}
+
 var AN_WORDS = [
   {
     id: 'vrishabha', deva: 'वृषभः', iast: 'vṛṣabhaḥ', ttsText: 'वृषभः',
@@ -212,7 +222,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'वृ _भः', missingAnswer: 'ष',
     missingChoices: ['ष', 'श', 'स', 'ठ'],
-    svg: anCard(anBull('#8B5E3C'))
+    svg: AN_IMG('01-vrishabha', 'वृषभः')
   },
   {
     id: 'khara', deva: 'खरः', iast: 'kharaḥ', ttsText: 'खरः',
@@ -229,7 +239,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'ख _ः', missingAnswer: 'र',
     missingChoices: ['र', 'ल', 'न', 'य'],
-    svg: anCard(anDonkey('#94A3B8'))
+    svg: AN_IMG('02-khara', 'खरः')
   },
   {
     id: 'baka', deva: 'बकः', iast: 'bakaḥ', ttsText: 'बकः',
@@ -246,7 +256,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'ब _ः', missingAnswer: 'क',
     missingChoices: ['क', 'ख', 'ग', 'त'],
-    svg: anCard(anHeron('#E2E8F0'))
+    svg: AN_IMG('03-baka', 'बकः')
   },
   {
     id: 'ajagara', deva: 'अजगरः', iast: 'ajagaraḥ', ttsText: 'अजगरः',
@@ -263,11 +273,11 @@ var AN_WORDS = [
     ],
     missingDisplay: 'अजग_ः', missingAnswer: 'र',
     missingChoices: ['र', 'ल', 'व', 'न'],
-    svg: anCard(anPython('#4D7C0F'))
+    svg: AN_IMG('04-ajagara', 'अजगरः')
   },
   {
     id: 'krkalasa', deva: 'कृकलासः', iast: 'kṛkalāsaḥ', ttsText: 'कृकलासः',
-    short: 'कृकलासः', meaningRu: 'ящерица', meaningEn: 'lizard',
+    short: 'कृकलासः', meaningRu: 'хамелеон', meaningEn: 'chameleon',
     gender: 'm', count: 1, fill: '#65A30D',
     syll: anChunks('कृकलासः'),
     /* स → ष: шипящие */
@@ -280,7 +290,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'कृक_ासः', missingAnswer: 'ल',
     missingChoices: ['ल', 'र', 'न', 'व'],
-    svg: anCard(anLizard('#65A30D'))
+    svg: AN_IMG('05-krkalasa', 'कृकलासः')
   },
   {
     id: 'kacchapa', deva: 'कच्छपः', iast: 'kacchapaḥ', ttsText: 'कच्छपः',
@@ -297,7 +307,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'कच्_पः', missingAnswer: 'छ',
     missingChoices: ['छ', 'च', 'श', 'ष'],
-    svg: anCard(anTortoise('#0E7490'))
+    svg: AN_IMG('06-kacchapa', 'कच्छपः')
   },
   {
     id: 'kulira', deva: 'कुलीरः', iast: 'kulīraḥ', ttsText: 'कुलीरः',
@@ -314,26 +324,9 @@ var AN_WORDS = [
     ],
     missingDisplay: 'कु_ीरः', missingAnswer: 'ल',
     missingChoices: ['ल', 'र', 'न', 'व'],
-    svg: anCard(anCrab('#EA580C'))
+    svg: AN_IMG('07-kulira', 'कुलीरः')
   },
   /* ---------- цвет + животное: повторение уроков 3–4 ---------- */
-  {
-    id: 'haritakrkalasa', deva: 'हरितः कृकलासः', iast: 'haritaḥ kṛkalāsaḥ', ttsText: 'हरितः कृकलासः',
-    short: 'हरितः कृकलासः', meaningRu: 'зелёная ящерица', meaningEn: 'green lizard',
-    gender: 'm', count: 1, fill: '#16A34A',
-    syll: anChunks('हरितः कृकलासः'),
-    /* त → द: одна варга */
-    typoDeva: 'हरिदः कृकलासः', typoIast: 'haridaḥ kṛkalāsaḥ',
-    maskedPrefix: 'हरितः कृकला', maskedHidden: 'सः',
-    gapDeva: 'हरितः कृकला_ः', gapIast: 'haritaḥ kṛkalā_ḥ', gapAnswer: 'स',
-    gapChoices: [
-      { deva: 'स', iast: 'sa' }, { deva: 'श', iast: 'śa' },
-      { deva: 'ष', iast: 'ṣa' }, { deva: 'त', iast: 'ta' }
-    ],
-    missingDisplay: 'हरितः _ृकलासः', missingAnswer: 'क',
-    missingChoices: ['क', 'ख', 'ग', 'च'],
-    svg: anCard(anLizard('#16A34A'))
-  },
   {
     id: 'raktakulira', deva: 'रक्तः कुलीरः', iast: 'raktaḥ kulīraḥ', ttsText: 'रक्तः कुलीरः',
     short: 'रक्तः कुलीरः', meaningRu: 'красный краб', meaningEn: 'red crab',
@@ -349,7 +342,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'रक्तः कु_ीरः', missingAnswer: 'ल',
     missingChoices: ['ल', 'र', 'न', 'व'],
-    svg: anCard(anCrab('#DC2626'))
+    svg: AN_IMG('08-rakta-kulira', 'रक्तः कुलीरः')
   },
   {
     id: 'pittakacchapa', deva: 'पीतः कच्छपः', iast: 'pītaḥ kacchapaḥ', ttsText: 'पीतः कच्छपः',
@@ -366,7 +359,7 @@ var AN_WORDS = [
     ],
     missingDisplay: 'पीतः _च्छपः', missingAnswer: 'क',
     missingChoices: ['क', 'ख', 'ग', 'च'],
-    svg: anCard(anTortoise('#EAB308'))
+    svg: AN_IMG('09-pita-kacchapa', 'पीतः कच्छपः')
   }
 ];
 
@@ -374,19 +367,24 @@ var AN_WORDS = [
    4. ПОСТЕР И ЕГО МЕТКИ
    ========================================================================= */
 function anPosterArt() {
+  /* Постер-схема: 9 ячеек 3×3. Внутри — те же картинки из img/, что и в
+     карточках, поэтому подпись и рисунок всегда совпадают. */
   var art = '<rect x="4" y="4" width="312" height="212" rx="16" fill="#F8EFE6" stroke="#E5DEC9" stroke-width="1.5"/>';
   AN_WORDS.forEach(function (w, i) {
-    var x = 10 + (i % 5) * 62, y = 10 + Math.floor(i / 5) * 100;
-    var inner = w.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-    art += '<rect x="' + x + '" y="' + y + '" width="56" height="56" rx="10" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.2"/>' +
-      '<svg x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" viewBox="0 0 100 100">' + inner + '</svg>';
+    var x = 12 + (i % 3) * 100, y = 10 + Math.floor(i / 3) * 68;
+    art += '<rect x="' + x + '" y="' + y + '" width="96" height="60" rx="10" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.2"/>' +
+      '<svg x="' + (x + 2) + '" y="' + (y + 2) + '" width="92" height="56" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid meet"></svg>' +
+      '<foreignObject x="' + (x + 2) + '" y="' + (y + 2) + '" width="92" height="56">' +
+        '<div xmlns="http://www.w3.org/1999/xhtml" style="width:92px;height:56px;display:flex;align-items:center;justify-content:center;">' +
+          w.svg.replace('<img ', '<img style="max-width:92px;max-height:56px;" ') +
+        '</div></foreignObject>';
   });
   return art;
 }
 function anPosterPins() {
   return AN_WORDS.map(function (w, i) {
-    var x = 10 + (i % 5) * 62, y = 10 + Math.floor(i / 5) * 100;
-    return { id: w.id, num: i + 1, x: x + 28, y: y + 28, tx: x + 28, ty: y + 14 };
+    var x = 12 + (i % 3) * 100, y = 10 + Math.floor(i / 3) * 68;
+    return { id: w.id, num: i + 1, x: x + 48, y: y + 30, tx: x + 48, ty: y + 14 };
   });
 }
 
@@ -399,23 +397,23 @@ SAL.registerLesson({
   titleDeva: 'पशवः',
   titleRu: 'Животные Шримад-Бхагаватам',
   titleEn: 'Beasts of the Bhāgavata',
-  topicRu: 'бык, осёл, цапля, удав, ящерица, черепаха, краб и цветные словосочетания',
-  topicEn: 'bull, donkey, heron, python, lizard, tortoise, crab and colour phrases',
-  introRu: 'Восемнадцатый урок: десять существ из «Шримад-Бхагаватам» (5-я песнь, Бхагавата-вана) — <code>वृषभः</code> бык, <code>खरः</code> осёл, <code>बकः</code> цапля, <code>अजगरः</code> удав, <code>कृकलासः</code> ящерица, <code>कच्छपः</code> черепаха и <code>कुलीरः</code> краб. Счёта в этом уроке нет: каждое слово — одно существо. Зато цвета из уроков 3–4 работают как определение, и получается <code>हरितः कृकलासः</code> «зелёная ящерица» и <code>रक्तः कुलीरः</code> «красный краб»; прилагательное стоит впереди и принимает мужское окончание <code>-ः</code>.',
-  introEn: 'The eighteenth lesson: ten creatures from the Śrīmad Bhāgavatam (Fifth Canto, Bhāgavata-vana) — <code>vṛṣabhaḥ</code> bull, <code>kharaḥ</code> donkey, <code>bakaḥ</code> heron, <code>ajagaraḥ</code> python, <code>kṛkalāsaḥ</code> lizard, <code>kacchapaḥ</code> tortoise and <code>kulīraḥ</code> crab. Counting is left out: one word, one creature. The colours from lessons 3–4 work as adjectives instead, giving <code>haritaḥ kṛkalāsaḥ</code> “green lizard” and <code>raktaḥ kulīraḥ</code> “red crab”; the adjective comes first and takes the masculine ending <code>-aḥ</code>.',
+  topicRu: 'бык, осёл, цапля, удав, хамелеон, черепаха, краб и цветные словосочетания',
+  topicEn: 'bull, donkey, heron, python, chameleon, tortoise, crab and colour phrases',
+  introRu: 'Восемнадцатый урок: девять существ из «Шримад-Бхагаватам» (5-я песнь, Бхагавата-вана) — <code>वृषभः</code> бык, <code>खरः</code> осёл, <code>बकः</code> цапля, <code>अजगरः</code> удав, <code>कृकलासः</code> хамелеон, <code>कच्छपः</code> черепаха и <code>कुलीरः</code> краб. Счёта в этом уроке нет: каждое слово — одно существо. Зато цвета из уроков 3–4 работают как определение, и получается <code>रक्तः कुलीरः</code> «красный краб» и <code>पीतः कच्छपः</code> «жёлтая черепаха»; прилагательное стоит впереди и принимает мужское окончание <code>-ः</code>.',
+  introEn: 'The eighteenth lesson: nine creatures from the Śrīmad Bhāgavatam (Fifth Canto, Bhāgavata-vana) — <code>vṛṣabhaḥ</code> bull, <code>kharaḥ</code> donkey, <code>bakaḥ</code> heron, <code>ajagaraḥ</code> python, <code>kṛkalāsaḥ</code> chameleon, <code>kacchapaḥ</code> tortoise and <code>kulīraḥ</code> crab. Counting is left out: one word, one creature. The colours from lessons 3–4 work as adjectives instead, giving <code>raktaḥ kulīraḥ</code> “red crab” and <code>pītaḥ kacchapaḥ</code> “yellow tortoise”; the adjective comes first and takes the masculine ending <code>-aḥ</code>.',
   aim: {
     ru: {
-      main: 'Ввести и отработать десять существительных мужского рода в контексте описания животных и их цвета.',
+      main: 'Ввести и отработать девять существительных мужского рода в контексте описания животных и их цвета.',
       subs: [
-        'Отработать окончание мужского рода -ः у существительного и у согласуемого прилагательного: हरितः कृकलासः.',
+        'Отработать окончание мужского рода -ः у существительного и у согласуемого прилагательного: रक्तः कुलीरः.',
         'Уточнить звуки ṣ / ś в वृषभः, कच्छपः и छ в कच्छपः, कृकलासः.',
         'Повторить цвета уроков 3–4 в роли определения, а не отдельного слова.'
       ]
     },
     en: {
-      main: 'To introduce and practise ten masculine nouns in the context of describing animals and their colour.',
+      main: 'To introduce and practise nine masculine nouns in the context of describing animals and their colour.',
       subs: [
-        'To drill the masculine ending -aḥ on the noun and on the agreeing adjective: haritaḥ kṛkalāsaḥ.',
+        'To drill the masculine ending -aḥ on the noun and on the agreeing adjective: raktaḥ kulīraḥ.',
         'To clarify ṣ / ś in vṛṣabhaḥ, kacchapaḥ and the cluster cch in kacchapaḥ, kṛkalāsaḥ.',
         'To recycle the colours of lessons 3–4 in their adjectival role rather than as words on their own.'
       ]
@@ -460,15 +458,15 @@ SAL.registerLesson({
     { wordIds: ['baka', 'ajagara'] },
     { wordIds: ['krkalasa', 'kacchapa'] },
     { wordIds: ['kulira'] },
-    { wordIds: ['haritakrkalasa', 'raktakulira'] },
+    { wordIds: ['raktakulira'] },
     { wordIds: ['pittakacchapa'] }
   ],
   hotspots: {
     figures: [
       {
         key: 'beasts',
-        captionRu: 'Десять существ: семь слов и три с цветом',
-        captionEn: 'Ten Creatures: Seven Words, Three with a Colour',
+        captionRu: 'Девять существ: семь слов и два с цветом',
+        captionEn: 'Nine Creatures: Seven Words, Two with a Colour',
         viewBox: '0 0 320 220',
         art: anPosterArt(),
         pins: anPosterPins()
@@ -483,29 +481,29 @@ SAL.registerLesson({
     { titleRu: 'Живёт в воде и у воды', titleEn: 'Water and Shore',
       wordIds: ['kulira', 'kacchapa', 'baka'] },
     { titleRu: 'С цветом впереди', titleEn: 'With a Colour First',
-      wordIds: ['haritakrkalasa', 'raktakulira', 'pittakacchapa'] },
+      wordIds: ['raktakulira', 'pittakacchapa'] },
     { titleRu: 'Окончание -ः', titleEn: 'Ending -aḥ',
       wordIds: ['vrishabha', 'khara', 'baka', 'ajagara', 'krkalasa', 'kacchapa', 'kulira'] }
   ],
   categories: [
     { titleRu: 'Длинный и гибкий', titleEn: 'Long and Slithery',
-      wordIds: ['ajagara', 'krkalasa', 'haritakrkalasa'] },
+      wordIds: ['ajagara', 'krkalasa'] },
     { titleRu: 'В панцире', titleEn: 'In a Shell',
       hintRu: 'कच्छपः и कुलीरः носят твёрдый покров, बकः — нет.',
       hintEn: 'kacchapaḥ and kulīraḥ wear a hard covering; bakaḥ does not.',
       wordIds: ['kacchapa', 'kulira', 'pittakacchapa', 'raktakulira'] },
     { titleRu: 'С цветом', titleEn: 'With a Colour in the Phrase',
-      wordIds: ['haritakrkalasa', 'raktakulira', 'pittakacchapa'] },
+      wordIds: ['raktakulira', 'pittakacchapa'] },
     { titleRu: 'Без цвета', titleEn: 'Without a Colour',
       wordIds: ['vrishabha', 'khara', 'baka', 'ajagara', 'krkalasa', 'kacchapa', 'kulira'] },
     { titleRu: 'Есть छ (cha) или ष (ṣa)', titleEn: 'Have छ (cha) or ष (ṣa)',
       wordIds: ['kacchapa', 'pittakacchapa', 'vrishabha'] },
     { titleRu: 'Самое короткое и самое длинное', titleEn: 'Shortest and Longest',
-      hintRu: 'खरः из двух слогов, कृकलासः и हरितः कृकलासः — длинные.',
-      hintEn: 'kharaḥ has two syllables; kṛkalāsaḥ and haritaḥ kṛkalāsaḥ are the long ones.',
-      wordIds: ['khara', 'krkalasa', 'haritakrkalasa'] },
-    { titleRu: 'Все десять — мужской род', titleEn: 'All Ten Are Masculine',
+      hintRu: 'खरः из двух слогов, कृकलासः и कच्छपः — короткие, а रक्तः कुलीरः — длинное.',
+      hintEn: 'kharaḥ has two syllables; kṛkalāsaḥ and kacchapaḥ are short, while raktaḥ kulīraḥ is long.',
+      wordIds: ['khara', 'krkalasa'] },
+    { titleRu: 'Все девять — мужской род', titleEn: 'All Nine Are Masculine',
       wordIds: ['vrishabha', 'khara', 'baka', 'ajagara', 'krkalasa', 'kacchapa', 'kulira',
-        'haritakrkalasa', 'raktakulira', 'pittakacchapa'] }
+        'raktakulira', 'pittakacchapa'] }
   ]
 });
