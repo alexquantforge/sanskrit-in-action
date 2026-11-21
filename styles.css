@@ -1498,10 +1498,15 @@ body.hide-iast .level-sample-iast {
   overflow: hidden;
 }
 
-.vocab-svg-box svg {
-  /* картинка заполняет коробку: размер задаёт сама коробка */
+.vocab-svg-box svg,
+.vocab-svg-box img {
+  /* картинка заполняет коробку: размер задаёт сама коробка.
+     Правило общее для svg и img: в уроке может лежать и нарисованный
+     вектор, и фотография/растр из папки img/. */
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .vocab-deva {
