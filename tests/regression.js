@@ -579,10 +579,12 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   ck(/Урок 15: Цифры 16–20/.test(win.document.getElementById('view-lesson15').textContent), 'слот 15 — Цифры 16–20');
   ck(/Урок 16: Десятки 10–50/.test(win.document.getElementById('view-lesson16').textContent), 'слот 16 — Десятки 10–50');
   ck(/Урок 17: Десятки 60–100/.test(win.document.getElementById('view-lesson17').textContent), 'слот 17 — Десятки 60–100');
-  ck(/Урок 18: Животные Бхагаватам/.test(win.document.getElementById('view-lesson18').textContent), 'слот 18 — Животные Бхагаватам');
+  ck(/Урок 18: Цветные животные Бхагаватам/.test(win.document.getElementById('view-lesson18').textContent),
+    'слот 18 — Цветные животные Бхагаватам');
   ck(SAL.lessons.LAN.words.map(w => w.deva).join(' ') ===
-     'वृषभः खरः बकः अजगरः कृकलासः कच्छपः कुलीरः रक्तः कुलीरः पीतः कच्छपः',
-    'урок 18: девять существ, два из них с цветом — ' + SAL.lessons.LAN.words.map(w => w.deva).join(' '));
+     'कपिशः वृषभः धूसरः खरः श्वेतः बकः हरितः अजगरः हरितः कृकलासः पीतः कच्छपः रक्तः कुलीरः',
+    'урок 18: семь фраз «цвет + животное», отдельных животных нет — ' +
+    SAL.lessons.LAN.words.map(w => w.deva).join(' '));
   const w5list = SAL.lessons.L5.words.map(w => w.deva).join(' ');
   ck(w5list === 'एकः द्वौ त्रयः चत्वारः पञ्च',
     'урок 9: пять числительных мужского рода — ' + w5list);
