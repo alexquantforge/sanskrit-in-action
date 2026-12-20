@@ -31,7 +31,7 @@ const dom = new JSDOM(fs.readFileSync(path.join(REPO, 'index.html'), 'utf8'), {
 const win = dom.window;
 ['lesson1.js', 'lesson-engine.js', 'lesson2.js', 'lesson3.js', 'lesson4.js', 'lesson5.js',
   'lesson6.js', 'lesson-endings.js', 'lesson-tongues.js', 'lesson7.js', 'lesson8.js',
-  'lesson9.js', 'lesson10.js', 'lesson11.js', 'lesson-animals.js',
+  'lesson9.js', 'lesson10.js', 'lesson11.js', 'lesson-animals.js', 'lesson-panchatantra.js',
   'lesson-colors.js',
   'lesson-colors2.js', 'lesson-gender.js', 'lesson-gender2.js', 'games-extra.js', 'app.js'].forEach(f => {
   const s = win.document.createElement('script');
@@ -65,7 +65,7 @@ const GAMES = ['masked', 'flashcards', 'gaps', 'picquiz', 'wordquiz', 'match', '
 const PRESMODES = ['stepbystep', 'hotspots', 'audiofirst', 'poster'];
 const PRODMODES = ['sprint', 'mic', 'missingpart', 'chant'];
 
-for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN']) {
+for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN', 'PAN']) {
   const cfg = SAL.lessons[key];
   const N = cfg.words.length;
   SAL.openLesson(key);
@@ -517,10 +517,10 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   const order = ['view-lesson1', 'view-lesson2', 'view-lesson3', 'view-lesson4', 'view-lesson5',
                  'view-lesson6', 'view-lesson7', 'view-lesson8', 'view-lesson9', 'view-lesson10',
                  'view-lesson11', 'view-lesson12', 'view-lesson13', 'view-lesson14',
-                 'view-lesson15', 'view-lesson16', 'view-lesson17', 'view-lesson18']
+                 'view-lesson15', 'view-lesson16', 'view-lesson17', 'view-lesson18', 'view-lesson19']
     .map(id => win.document.getElementById(id));
   SAL.openLesson('LC2');   /* панель урока 4 строится движком — собираем её заранее */
-  ck(order.every(Boolean), 'все восемнадцать панелей урока есть на странице');
+  ck(order.every(Boolean), 'все девятнадцать панелей урока есть на странице');
   for (let i = 0; i < order.length - 1; i++) {
     ck(order[i].compareDocumentPosition(order[i + 1]) & 4,
       'порядок панелей: урок ' + (i + 1) + ' → урок ' + (i + 2));
@@ -530,17 +530,18 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
      SAL.lessons.L4.num === 8 && SAL.lessons.L5.num === 9 && SAL.lessons.L6.num === 10 &&
      SAL.lessons.LV.num === 11 && SAL.lessons.LT.num === 12 &&
      SAL.lessons.L7.num === 13 && SAL.lessons.L8.num === 14 && SAL.lessons.L9.num === 15 &&
-     SAL.lessons.L10.num === 16 && SAL.lessons.L11.num === 17 && SAL.lessons.LAN.num === 18,
-    'номера в данных: Тело = 1, Лицо = 2, Цвета = 3, Ещё цвета = 4, Три рода = 5, рода·цвета = 6, 12 частей = 7, 1–5 = 8, мальчики = 9, девочки = 10, окончания = 11, языки = 12, 6–10 = 13, 11–15 = 14, 16–20 = 15, десятки = 16 и 17, животные = 18');
+     SAL.lessons.L10.num === 16 && SAL.lessons.L11.num === 17 && SAL.lessons.LAN.num === 18 &&
+     SAL.lessons.PAN.num === 19,
+    'номера в данных: Тело = 1, Лицо = 2, Цвета = 3, Ещё цвета = 4, Три рода = 5, рода·цвета = 6, 12 частей = 7, 1–5 = 8, мальчики = 9, девочки = 10, окончания = 11, языки = 12, 6–10 = 13, 11–15 = 14, 16–20 = 15, десятки = 16 и 17, животные = 18, Панчатантра = 19');
   /* вводный текст называет урок тем же номером, что и слот на странице */
   const ORD_RU = ['', 'Первый', 'Второй', 'Третий', 'Четвёртый', 'Пятый', 'Шестой', 'Седьмой',
     'Восьмой', 'Девятый', 'Десятый', 'Одиннадцатый', 'Двенадцатый', 'Тринадцатый', 'Четырнадцатый',
-    'Пятнадцатый', 'Шестнадцатый', 'Семнадцатый', 'Восемнадцатый'];
+    'Пятнадцатый', 'Шестнадцатый', 'Семнадцатый', 'Восемнадцатый', 'Девятнадцатый'];
   const ORD_EN = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh',
     'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth',
-    'sixteenth', 'seventeenth', 'eighteenth'];
+    'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth'];
   const ordinalIssues = Object.keys(SAL.lessons).map(k => SAL.lessons[k])
-    .filter(c => c.num >= 1 && c.num <= 18)
+    .filter(c => c.num >= 1 && c.num <= 19)
     .map(c => {
       const ru = (c.introRu || '').match(/^([А-ЯЁ][а-яё]+)\s+урок/);
       const en = (c.introEn || '').match(/^The\s+([a-z]+)\s+lesson/i);
@@ -585,6 +586,18 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
      'कपिशः वृषभः धूसरः खरः श्वेतः बकः हरितः अजगरः हरितः कृकलासः पीतः कच्छपः रक्तः कुलीरः',
     'урок 18: семь фраз «цвет + животное», отдельных животных нет — ' +
     SAL.lessons.LAN.words.map(w => w.deva).join(' '));
+  ck(/Урок 19: Животные Панчатантра/.test(win.document.getElementById('view-lesson19').textContent),
+    'слот 19 — Животные Панчатантра');
+  ck(SAL.lessons.PAN.words.map(w => w.deva).join(' ') ===
+     'हरितः कुम्भीरः कृष्णः काष्ठकूटः श्यामः पारावतः पीतः सिंहः गौरः मृगः धूसरः मार्जारः नारङ्गः उष्ट्रः',
+    'урок 19: ровно семь заданных фраз «цвет + животное» — ' +
+    SAL.lessons.PAN.words.map(w => w.deva).join(' '));
+  ck(SAL.lessons.PAN.words.map(w => w.iast).join(' ') ===
+     'haritaḥ kumbhīraḥ kṛṣṇaḥ kāṣṭhakūṭaḥ śyāmaḥ pārāvataḥ pītaḥ siṁhaḥ gauraḥ mṛgaḥ dhūsaraḥ mārjāraḥ nāraṅgaḥ uṣṭraḥ',
+    'урок 19: IAST каждой фразы совпадает с заданным');
+  const ptImages = ['10-kumbhira', '11-kashthakuta', '12-paravata', '13-simha', '14-mriga', '15-marjara', '16-ushtra'];
+  ck(SAL.lessons.PAN.words.every((w, i) => w.svg.indexOf('img/' + ptImages[i] + '.webp') >= 0),
+    'урок 19: у каждой фразы своя картинка, вырезанная по рамке');
   const w5list = SAL.lessons.L5.words.map(w => w.deva).join(' ');
   ck(w5list === 'एकः द्वौ त्रयः चत्वारः पञ्च',
     'урок 9: пять числительных мужского рода — ' + w5list);
@@ -742,7 +755,7 @@ console.log('\n===== Урок 12: пять языков, женский род =
 /* ---------- внизу каждого урока: «← Предыдущий урок / Следующий урок →» ---------- */
 console.log('\n===== Кнопки предыдущего и следующего урока =====');
 {
-  const ORDER = ['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'lesson7', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN'];
+  const ORDER = ['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'lesson7', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN', 'PAN'];
   const paneOf = key => win.document.getElementById(
     'view-lesson' + (key === 'lesson7' ? 7 : SAL.lessons[key].num));
   const pagerOf = key => paneOf(key).querySelector('[data-lesson-pager]');
@@ -774,13 +787,14 @@ console.log('\n===== Кнопки предыдущего и следующего
     const expect = want.filter(Boolean);
     if (got.join() !== expect.join()) wrongLinks.push(k + ': ' + got.join('/') + ' вместо ' + expect.join('/'));
   });
-  ck(wrongLinks.length === 0, 'кнопки ведут на соседние уроки по порядку 1 … 18' +
+  ck(wrongLinks.length === 0, 'кнопки ведут на соседние уроки по порядку 1 … 19' +
     (wrongLinks.length ? ' — ' + wrongLinks.join('; ') : ''));
 
-  ck(linksOf('L2').join() === 'L3' && linksOf('LAN').join() === 'L11',
+  ck(linksOf('L2').join() === 'L3' && linksOf('PAN').join() === 'LAN',
     'у первого урока только «следующий», у последнего — только «предыдущий»');
-  ck(linksOf('L11').join() === 'L10,LAN' && linksOf('LAN').join() === 'L11',
-    'урок животных идёт последним, сразу после «Десятков 60–100»: ' + linksOf('LAN').join(' / '));
+  ck(linksOf('L11').join() === 'L10,LAN' && linksOf('LAN').join() === 'L11,PAN' &&
+     linksOf('PAN').join() === 'LAN',
+    'урок 18 ведёт к уроку 19, а урок Панчатантра — последний: ' + linksOf('LAN').join(' / ') + ' / ' + linksOf('PAN').join(' / '));
   ck(linksOf('L4').join() === 'lesson7,L5' && linksOf('L5').join() === 'L4,L6' &&
      linksOf('L6').join() === 'L5,LV' && linksOf('LV').join() === 'L6,LT' &&
      linksOf('LT').join() === 'LV,L7' && linksOf('L7').join() === 'LT,L8',
@@ -1410,7 +1424,7 @@ console.log('\n===== Цели уроков (main aim / subsidiary aims) =====');
   ck(BAD.length === 0, 'цели сформулированы по схеме CELTA: инфинитив, материал и контекст' +
     (BAD.length ? ' — ' + BAD.join('; ') : ''));
 
-  ck(KEYS.length === 17 && KEYS.indexOf('LG') >= 0 && KEYS.indexOf('LG2') >= 0 &&
+  ck(KEYS.length === 18 && KEYS.indexOf('LG') >= 0 && KEYS.indexOf('LG2') >= 0 &&
      KEYS.indexOf('LV') >= 0 && KEYS.indexOf('LT') >= 0,
     'в проверку целей попали все уроки движка, включая два урока рода и окончания (' + KEYS.length + ')');
 
@@ -2267,19 +2281,19 @@ Object.keys(NUMS).forEach(key => {
 
 /* navigation: one dropdown lists every lesson, in every pane */
 console.log('\n===== Выпадающий список уроков =====');
-const NAV_VALUES = ['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'lesson7', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN'];
+const NAV_VALUES = ['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'lesson7', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN', 'PAN'];
 const PANES = ['view-lesson1', 'view-lesson2', 'view-lesson3', 'view-lesson4', 'view-lesson5',
                'view-lesson6', 'view-lesson7', 'view-lesson8', 'view-lesson9', 'view-lesson10',
                'view-lesson11', 'view-lesson12', 'view-lesson13', 'view-lesson14',
-               'view-lesson15', 'view-lesson16', 'view-lesson17', 'view-lesson18'];
+               'view-lesson15', 'view-lesson16', 'view-lesson17', 'view-lesson18', 'view-lesson19'];
 const CUR = { 'view-lesson1': 'L2', 'view-lesson2': 'L3', 'view-lesson3': 'LC',
               'view-lesson4': 'LC2', 'view-lesson5': 'LG', 'view-lesson6': 'LG2',
               'view-lesson7': 'lesson7',
               'view-lesson8': 'L4', 'view-lesson9': 'L5', 'view-lesson10': 'L6',
               'view-lesson11': 'LV', 'view-lesson12': 'LT', 'view-lesson13': 'L7',
               'view-lesson14': 'L8', 'view-lesson15': 'L9', 'view-lesson16': 'L10',
-              'view-lesson17': 'L11', 'view-lesson18': 'LAN' };
-['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN'].forEach(k => SAL.openLesson(k));
+              'view-lesson17': 'L11', 'view-lesson18': 'LAN', 'view-lesson19': 'PAN' };
+['L2', 'L3', 'LC', 'LC2', 'LG', 'LG2', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', 'L10', 'L11', 'LAN', 'PAN'].forEach(k => SAL.openLesson(k));
 win.switchView('lesson7');
 PANES.forEach(id => {
   const pane = win.document.getElementById(id);
@@ -2288,7 +2302,7 @@ PANES.forEach(id => {
   const sel = sels[0];
   if (!sel) return;
   ck(NAV_VALUES.every(v => [...sel.options].some(o => o.value === v)) && sel.options.length === NAV_VALUES.length,
-    id + ': в списке ровно все восемнадцать уроков (' + sel.options.length + ')');
+    id + ': в списке ровно все девятнадцать уроков (' + sel.options.length + ')');
   ck(sel.value === CUR[id] && sel.options[sel.selectedIndex].value === CUR[id],
     id + ': выбран текущий урок (' + sel.value + ')');
   ck(pane.querySelectorAll('.ppp-top-row [onclick*="openLesson"]').length === 0,
@@ -2486,8 +2500,8 @@ win.switchView('lesson3');
 ck(win.location.hash === '#/en/lesson3', 'урок 3 по-английски: #/en/lesson3');
 win.setLanguage('ru');
 ck(win.location.hash === '#/ru/lesson3', 'обратно на RU: #/ru/lesson3');
-win.switchView('lesson17');
-ck(win.location.hash === '#/ru/lesson17', 'у последнего урока свой адрес: #/ru/lesson17');
+win.switchView('lesson19');
+ck(win.location.hash === '#/ru/lesson19', 'у последнего урока свой адрес: #/ru/lesson19');
 win.switchView('lesson7');
 ck(win.location.hash === '#/ru/lesson7', '12-словная страница: #/ru/lesson7');
 win.switchView('details');
@@ -2496,8 +2510,8 @@ win.switchView('home');
 ck(win.location.hash === '#/ru/home', 'главная: #/ru/home');
 ck(win.parseRoute('#/en/lesson10').lang === 'en' && win.parseRoute('#/en/lesson10').view === 'lesson10',
   'адрес #/en/lesson10 разбирается в язык и урок');
-ck(win.parseRoute('#/ru/lesson17') !== null && win.parseRoute('#/ru/lesson17').view === 'lesson17',
-  'адрес #/ru/lesson17 разбирается в язык и урок');
+ck(win.parseRoute('#/ru/lesson19') !== null && win.parseRoute('#/ru/lesson19').view === 'lesson19',
+  'адрес #/ru/lesson19 разбирается в язык и урок');
 ck(win.parseRoute('#/ru/lesson9') !== null && win.parseRoute('#/ru/lesson9').view === 'lesson9',
   'урок 9 (мальчики) живёт по адресу #/ru/lesson9');
 ck(win.parseRoute('#/ru/lesson10') !== null && win.parseRoute('#/ru/lesson10').view === 'lesson10',
