@@ -931,7 +931,7 @@ function setPratyaya(pratyayaKey) {
 const ROUTE_VIEWS = ['home', 'details', 'lesson1', 'lesson2', 'lesson3', 'lesson4',
                      'lesson5', 'lesson6', 'lesson7', 'lesson8', 'lesson9', 'lesson10',
                      'lesson11', 'lesson12', 'lesson13', 'lesson14', 'lesson15', 'lesson16',
-                     'lesson17', 'lesson18', 'lesson19', 'lesson20', 'lesson21'];
+                     'lesson17', 'lesson18', 'lesson19', 'lesson20', 'lesson21', 'lesson22'];
 let activeView = 'home';
 let routeLock = false;          // URL применяется — обратно не пишем
 
@@ -1165,6 +1165,7 @@ function switchView(viewName, targetSectionId = null) {
     lesson19: document.getElementById('view-lesson19'),
     lesson20: document.getElementById('view-lesson20'),
     lesson21: document.getElementById('view-lesson21'),
+    lesson22: document.getElementById('view-lesson22'),
     details: document.getElementById('view-details')
   };
   const buttons = {
