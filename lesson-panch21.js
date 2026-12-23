@@ -6,9 +6,9 @@
  * the verb.  The pictures are separate, complete crops of the eight frames;
  * lessons 19 and 20 and their images are deliberately untouched.
  *
- * The Russian meanings below are retained verbatim.  No English translations
- * were supplied, so none are invented here.  The full sentence remains in
- * deva/iast for the PPP cards; verbDeva/verbIast identify the practice target.
+ * No Russian or English translation of the sentences is included or displayed.
+ * The full sentence remains in deva/iast for the PPP cards; verbDeva/verbIast
+ * identify the practice target.
  */
 
 /* Devanagari aksharas keep their matras and virama together. */
@@ -111,42 +111,42 @@ function p21Word(o) {
 var P21_WORDS = [
   p21Word({
     id: 'rauti', deva: 'नीलः जम्बुकः रौति', iast: 'nīlaḥ jambukaḥ rauti',
-    verbDeva: 'रौति', verbIast: 'rauti', meaningRu: 'Синий шакал воет.',
+    verbDeva: 'रौति', verbIast: 'rauti',
     svg: P21_IMG('25-rauti', 'नीलः जम्बुकः रौति')
   }),
   p21Word({
     id: 'dhavati', deva: 'श्वेतः हयः धावति', iast: 'śvetaḥ hayaḥ dhāvati',
-    verbDeva: 'धावति', verbIast: 'dhāvati', meaningRu: 'Белый конь бежит.',
+    verbDeva: 'धावति', verbIast: 'dhāvati',
     svg: P21_IMG('26-dhavati', 'श्वेतः हयः धावति')
   }),
   p21Word({
     id: 'garjati', deva: 'पीतः सिंहः गर्जति', iast: 'pītaḥ siṁhaḥ garjati',
-    verbDeva: 'गर्जति', verbIast: 'garjati', meaningRu: 'Желтый лев рычит.',
+    verbDeva: 'गर्जति', verbIast: 'garjati',
     svg: P21_IMG('27-garjati', 'पीतः सिंहः गर्जति')
   }),
   p21Word({
     id: 'pibati', deva: 'गौरः मृगः पिबति', iast: 'gauraḥ mṛgaḥ pibati',
-    verbDeva: 'पिबति', verbIast: 'pibati', meaningRu: 'Золотистый олень пьет.',
+    verbDeva: 'पिबति', verbIast: 'pibati',
     svg: P21_IMG('28-pibati', 'गौरः मृगः पिबति')
   }),
   p21Word({
     id: 'khadati', deva: 'श्वेतः शशकः खादति', iast: 'śvetaḥ śaśakaḥ khādati',
-    verbDeva: 'खादति', verbIast: 'khādati', meaningRu: 'Белый заяц ест.',
+    verbDeva: 'खादति', verbIast: 'khādati',
     svg: P21_IMG('29-khadati', 'श्वेतः शशकः खादति')
   }),
   p21Word({
     id: 'svapiti', deva: 'धूसरः मार्जारः स्वपिति', iast: 'dhūsaraḥ mārjāraḥ svapiti',
-    verbDeva: 'स्वपिति', verbIast: 'svapiti', meaningRu: 'Серый кот спит.',
+    verbDeva: 'स्वपिति', verbIast: 'svapiti',
     svg: P21_IMG('30-svapiti', 'धूसरः मार्जारः स्वपिति')
   }),
   p21Word({
     id: 'pipasati', deva: 'नारङ्गः उष्ट्रः पिपासति', iast: 'nāraṅgaḥ uṣṭraḥ pipāsati',
-    verbDeva: 'पिपासति', verbIast: 'pipāsati', meaningRu: 'Оранжевый верблюд жаждет.',
+    verbDeva: 'पिपासति', verbIast: 'pipāsati',
     svg: P21_IMG('31-pipasati', 'नारङ्गः उष्ट्रः पिपासति')
   }),
   p21Word({
     id: 'mushnati', deva: 'धूसरः मूषकः मुष्णाति', iast: 'dhūsaraḥ mūṣakaḥ muṣṇāti',
-    verbDeva: 'मुष्णाति', verbIast: 'muṣṇāti', meaningRu: 'Серая мышка ворует.',
+    verbDeva: 'मुष्णाति', verbIast: 'muṣṇāti',
     svg: P21_IMG('32-mushnati', 'धूसरः मूषकः मुष्णाति')
   })
 ];

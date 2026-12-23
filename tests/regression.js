@@ -624,10 +624,6 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
     'nīlaḥ jambukaḥ rauti', 'śvetaḥ hayaḥ dhāvati', 'pītaḥ siṁhaḥ garjati', 'gauraḥ mṛgaḥ pibati',
     'śvetaḥ śaśakaḥ khādati', 'dhūsaraḥ mārjāraḥ svapiti', 'nāraṅgaḥ uṣṭraḥ pipāsati', 'dhūsaraḥ mūṣakaḥ muṣṇāti'
   ];
-  const p21Ru = [
-    'Синий шакал воет.', 'Белый конь бежит.', 'Желтый лев рычит.', 'Золотистый олень пьет.',
-    'Белый заяц ест.', 'Серый кот спит.', 'Оранжевый верблюд жаждет.', 'Серая мышка ворует.'
-  ];
   const p21Verbs = ['रौति', 'धावति', 'गर्जति', 'पिबति', 'खादति', 'स्वपिति', 'पिपासति', 'मुष्णाति'];
   const p21VerbIast = ['rauti', 'dhāvati', 'garjati', 'pibati', 'khādati', 'svapiti', 'pipāsati', 'muṣṇāti'];
   ck(!!p21 && p21.num === 21 && p21.verbFocus === true &&
@@ -637,8 +633,8 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
     'урок 21: ровно восемь полных трёхсловных предложений, без изменений');
   ck(p21.words.map(w => w.iast).join('|') === p21Iast.join('|'),
     'урок 21: IAST каждой фразы совпадает с заданным');
-  ck(p21.words.map(w => w.meaningRu).join('|') === p21Ru.join('|'),
-    'урок 21: русские переводы сохранены дословно');
+  ck(p21.words.every(w => !w.meaningRu && !w.meaningEn),
+    'урок 21: переводов предложений нет ни по-русски, ни по-английски');
   ck(p21.words.every((w, i) => w.deva.split(' ').length === 3 && w.verbDeva === p21Verbs[i] &&
      w.verbIast === p21VerbIast[i] && w.deva.split(' ')[2] === w.verbDeva && w.iast.split(' ')[2] === w.verbIast),
     'урок 21: целевой глагол — ровно третье слово каждой фразы');
@@ -662,6 +658,13 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
 
   /* rendered masking and answer checking: the verb, not a noun ending */
   SAL.openLesson('PAN3');
+  const p21TranslationNodes = [];
+  ['stepbystep', 'hotspots', 'audiofirst', 'poster'].forEach(mode => {
+    SAL.do('PAN3', 'setPresMode', mode);
+    p21TranslationNodes.push(...win.document.querySelectorAll('#view-lesson21 .vocab-meaning'));
+  });
+  ck(p21TranslationNodes.length === 0,
+    'урок 21: переводы не выводятся ни в одном режиме презентации');
   if (SAL.lessons.PAN3._st.pres.maskMode) SAL.do('PAN3', 'toggleMask');
   SAL.do('PAN3', 'setPresMode', 'poster');
   SAL.do('PAN3', 'toggleMask');
