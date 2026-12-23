@@ -118,6 +118,14 @@
     if (!w) return '';
     return w.short || w.deva;
   }
+  /* Sentence lessons opt into verb-focused practice without changing the
+     full sentence stored on the card. */
+  function targetDeva(w) {
+    return K.practiceDeva ? K.practiceDeva(w) : (w && w.verbDeva ? w.verbDeva : (w ? w.deva : ''));
+  }
+  function targetIast(w) {
+    return K.practiceIast ? K.practiceIast(w) : (w && w.verbIast ? w.verbIast : (w ? w.iast : ''));
+  }
   /* длинная подпись ещё и мельче: две-три строки в клетке вместо одной */
   function cellSize(w, size) {
     var t = cellText(w);
@@ -179,6 +187,7 @@
 
   /* the word split into the chunks a learner assembles it from (data: syll) */
   function chunks(w) {
+    if (w.verbSyll && w.verbSyll.length) return w.verbSyll.slice();
     if (w.syll && w.syll.length) return w.syll.slice();
     return devaAksharas(w.deva);
   }
@@ -280,8 +289,8 @@
       chip(cfg, 'clearPile', '', '🗑 ' + tx({ ru: 'Очистить', en: 'Clear' })) + ' ' + restartChip(cfg, 'retry')) +
       K.centerCard(
         '<div style="margin-bottom:0.5rem;">' + K.svgBox(w, 120) + '</div>' +
-        (g.answered ? '<div style="font-family:var(--font-deva);font-size:2rem;font-weight:700;">' + w.deva + '</div>' +
-          '<div class="iast-text" style="margin-bottom:0.85rem;">' + w.iast + '</div>' : '<div style="height:0.4rem;"></div>') +
+        (g.answered ? '<div style="font-family:var(--font-deva);font-size:2rem;font-weight:700;">' + targetDeva(w) + '</div>' +
+          '<div class="iast-text" style="margin-bottom:0.85rem;">' + targetIast(w) + '</div>' : '<div style="height:0.4rem;"></div>') +
         pickFour(cfg, w, 'retryPick', g.redPick, g.answered ? w.id : null) +
         (g.answered
           ? '<div style="margin-top:0.85rem;">' + listenChip(cfg, w) + ' ' +
@@ -304,8 +313,12 @@
     }
     orderOf(cfg, g);
     var w = byId(cfg, orderOf(cfg, g)[g.i]);
-    var optA = { deva: w.deva, iast: w.iast, ok: true };
-    var optB = { deva: w.typoDeva, iast: w.typoIast, ok: false };
+    /* In a sentence lesson the minimal pair is the verb, not the whole
+       sentence: the colour and noun stay out of this ear-training game. */
+    var optA = { deva: targetDeva(w), iast: targetIast(w), ok: true };
+    var optB = w.verbDeva
+      ? { deva: w.typoVerbDeva || w.typoDeva, iast: w.typoVerbIast || w.typoIast, ok: false }
+      : { deva: w.typoDeva, iast: w.typoIast, ok: false };
     if (!g.mix) g.mix = shuffle([optA, optB]);
     var mix = g.mix;
     var secret = mix.filter(function (o) { return o.ok; })[0];
@@ -417,10 +430,10 @@
       K.centerCard(
         '<div style="margin-bottom:0.5rem;">' + K.svgBox(w, 110) + '</div>' +
         '<div style="font-family:var(--font-deva);letter-spacing:0.05em;margin-bottom:0.35rem;">' + line + '</div>' +
-        '<div class="iast-text" style="margin-bottom:0.85rem;">' + (g.answered ? w.iast : '&nbsp;') + '</div>' +
+        '<div class="iast-text" style="margin-bottom:0.85rem;">' + (g.answered ? targetIast(w) : '&nbsp;') + '</div>' +
         (g.answered
           ? '<div style="font-family:var(--font-deva);font-size:1.9rem;font-weight:700;color:var(--accent-cambridge);">' +
-              w.deva + '</div>' +
+              targetDeva(w) + '</div>' +
             '<div style="margin-top:0.75rem;">' + listenChip(cfg, w) + ' ' +
             '<button type="button" class="btn btn-primary" style="padding:0.45rem 1.1rem;"' + call(cfg, 'dripNext') + '>' +
             ru('Next →', 'Далее →') + '</button></div>'
@@ -463,7 +476,7 @@
       restartChip(cfg, 'anagram')) +
       K.centerCard(
         '<div style="margin-bottom:0.5rem;">' + K.svgBox(w, 110) + '</div>' +
-        '<div class="iast-text" style="margin-bottom:0.6rem;">' + (g.answered ? w.iast : '&nbsp;') + '</div>' +
+        '<div class="iast-text" style="margin-bottom:0.6rem;">' + (g.answered ? targetIast(w) : '&nbsp;') + '</div>' +
         '<div class="anagram-slots">' + slots + '</div>' +
         '<div class="anagram-tiles">' + tiles + '</div>' +
         (g.answered
@@ -507,6 +520,8 @@
       restartChip(cfg, 'typein')) +
       K.centerCard(
         '<div style="margin-bottom:0.5rem;">' + K.svgBox(w, 120) + '</div>' +
+        (w.verbDeva ? '<div style="margin-bottom:0.65rem;font-family:var(--font-deva);font-size:1.8rem;font-weight:700;">' +
+          targetDeva(w) + '</div>' : '') +
         '<div style="display:flex;justify-content:center;gap:0.45rem;flex-wrap:wrap;align-items:center;">' +
           '<input id="' + id + '" class="typein-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"' +
           ' placeholder="' + tx({ ru: 'латиницей, например ekam', en: 'in Latin letters, e.g. ekam' }) + '"' +
@@ -517,8 +532,8 @@
         '</div>' +
         (bad || ok
           ? '<div style="margin-top:0.85rem;font-family:var(--font-deva);font-size:2rem;font-weight:700;color:' +
-              (ok ? '#16a34a' : '#dc2626') + ';">' + w.deva + '</div>' +
-            '<div class="iast-text">' + w.iast + '</div>' +
+              (ok ? '#16a34a' : '#dc2626') + ';">' + targetDeva(w) + '</div>' +
+            '<div class="iast-text">' + targetIast(w) + '</div>' +
             '<div style="margin-top:0.7rem;">' + listenChip(cfg, w) + ' ' +
             (ok
               ? '<button type="button" class="btn btn-primary" style="padding:0.45rem 1.1rem;"' + call(cfg, 'typeNext') + '>' +
@@ -570,8 +585,8 @@
       K.centerCard(
         '<div style="font-size:1rem;font-weight:800;color:var(--accent-cambridge);margin-bottom:0.5rem;">' +
           tx(f) + '?</div>' +
-        '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + w.deva + '</div>' +
-        '<div class="iast-text" style="margin-bottom:0.9rem;">' + w.iast + '</div>' +
+        '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + targetDeva(w) + '</div>' +
+        '<div class="iast-text" style="margin-bottom:0.9rem;">' + targetIast(w) + '</div>' +
         K.optGrid(box(true) + box(false)) +
         (g.answered
           ? '<div style="margin-top:0.85rem;">' + listenChip(cfg, w) + ' ' +
@@ -767,7 +782,7 @@
       typeCheck: function (cfg, st, a) {
         var g = K.gst(cfg, 'typein');
         var w = byId(cfg, orderOf(cfg, g)[g.i]);
-        if (norm(a) === norm(w.iast)) {
+        if (norm(a) === norm(targetIast(w))) {
           g.result = 'ok'; g.score++; SAL.speak(w.ttsText);
         } else {
           g.result = 'bad'; K.noteWrong(cfg, w.id);
@@ -792,7 +807,8 @@
         var g = K.gst(cfg, 'sorting');
         if (g.answered) return;
         var w = byId(cfg, orderOf(cfg, g)[g.i]);
-        var f = FEATURES[g.i % FEATURES.length];
+        var list = cfg.sortFeatures || FEATURES;
+        var f = list[g.i % list.length];
         g.answered = true; g.picked = a;
         if ((a === '1') === !!f.test(w)) { g.score++; SAL.speak(w.ttsText); }
         else K.noteWrong(cfg, w.id);
@@ -830,11 +846,12 @@
                                                       : K.svgBox(w, 140)) + '</div>' +
         (g.answered
           ? '<div style="font-family:var(--font-deva);font-size:2rem;font-weight:700;color:var(--accent-cambridge);">' +
-            w.deva + '</div><div class="iast-text">' + w.iast + '</div>' +
+            targetDeva(w) + '</div><div class="iast-text">' + targetIast(w) + '</div>' +
             '<div style="margin-top:0.75rem;">' + listenChip(cfg, w) + ' ' +
             '<button type="button" class="btn btn-primary" style="padding:0.45rem 1.1rem;"' + call(cfg, 'flashNext') + '>' +
             ru('Next →', 'Далее →') + '</button></div>'
-          : '<div style="margin-bottom:0.35rem;font-weight:800;">' + tx({ ru: 'Сколько?', en: 'How many?' }) + '</div>' +
+          : '<div style="margin-bottom:0.35rem;font-weight:800;">' +
+              (w.verbDeva ? tx({ ru: 'Какой глагол?', en: 'Which verb?' }) : tx({ ru: 'Сколько?', en: 'How many?' })) + '</div>' +
             K.optGrid(opts.map(function (o, i) {
               var cls = '';
               if (g.answered && o.id === w.id) cls = 'correct';
@@ -842,8 +859,11 @@
               return wordOpt(cfg, o, 'flashPick', cls, i);
             }).join(''))) +
         '<div style="margin-top:0.85rem;font-size:0.88rem;color:var(--text-secondary);">' +
-          tx({ ru: 'Картинка вспыхивает на мгновение — считайте быстро, как в жизни, а не по пальцам.',
-               en: 'The picture flashes for a moment — count at a glance, the way you do in real life.' }) + '</div>');
+          (w.verbDeva
+            ? tx({ ru: 'Картинка вспыхивает на мгновение — назовите глагол, который соответствует действию.',
+                   en: 'The picture flashes for a moment — name the verb that matches the action.' })
+            : tx({ ru: 'Картинка вспыхивает на мгновение — считайте быстро, как в жизни, а не по пальцам.',
+                   en: 'The picture flashes for a moment — count at a glance, the way you do in real life.' })) + '</div>');
   }
 
   /* Сколько секунд поле «Слепого поля» остаётся открытым. Раньше было ровно
@@ -977,7 +997,7 @@
           : '') +
         (g.answered && askW
           ? '<div style="margin-top:0.85rem;font-family:var(--font-deva);font-size:1.7rem;font-weight:700;color:' +
-            (g.picked === askW.id ? '#16a34a' : '#dc2626') + ';">' + askW.deva + '</div>' +
+            (g.picked === askW.id ? '#16a34a' : '#dc2626') + ';">' + targetDeva(askW) + '</div>' +
             '<div style="margin-top:0.6rem;">' +
             '<button type="button" class="btn btn-primary" style="padding:0.45rem 1.1rem;"' + call(cfg, 'blindNext') + '>' +
             ru('Next →', 'Далее →') + '</button></div>'
@@ -1089,7 +1109,7 @@
       chip(cfg, 'bingoCall', '', '📣 ' + tx({ ru: 'Следующее слово', en: 'Next word' })) + ' ' + restartChip(cfg, 'bingo')) +
       K.centerCard(
         (cur
-          ? '<div style="font-family:var(--font-deva);font-size:2.4rem;font-weight:700;">' + cur.deva + '</div>' +
+          ? '<div style="font-family:var(--font-deva);font-size:2.4rem;font-weight:700;">' + targetDeva(cur) + '</div>' +
             '<div style="margin:0.35rem 0 0.75rem;">' + listenChip(cfg, cur) + '</div>'
           : '<div style="padding:1.5rem 0;font-weight:800;">📣 ' + tx({ ru: 'Нажмите «следующее слово»', en: 'Press “next word”' }) + '</div>') +
         '<div style="display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;">' + card(0) + card(1) + '</div>' +
@@ -1166,10 +1186,10 @@
     var shows = g.mode === 'show';
     var front = shows
       ? K.svgBox(w, 130) + (g.shown
-          ? '<div style="font-family:var(--font-deva);font-size:2rem;font-weight:700;">' + w.deva + '</div>'
-          : '<div style="font-size:2.2rem;letter-spacing:0.2em;">' + '■'.repeat(w.deva.length) + '</div>')
-      : '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + w.deva + '</div>' +
-        '<div class="iast-text">' + w.iast + '</div>' +
+          ? '<div style="font-family:var(--font-deva);font-size:2rem;font-weight:700;">' + targetDeva(w) + '</div>'
+          : '<div style="font-size:2.2rem;letter-spacing:0.2em;">' + '■'.repeat(targetDeva(w).length) + '</div>')
+      : '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + targetDeva(w) + '</div>' +
+        '<div class="iast-text">' + targetIast(w) + '</div>' +
         (g.shown ? K.svgBox(w, 110) : '<div style="padding:2.4rem 0;font-size:1.6rem;">🙈</div>');
     return K.topBar(
       K.pill(ru('Round', 'Раунд') + ' ' + (g.i + 1) + '/' + N) + ' ' + scorePills(cfg, g),
@@ -1263,13 +1283,13 @@
     var placed = g.placed.map(function (id) {
       var w = byId(cfg, id);
       return '<div class="vocab-item-card relay-slot relay-done">' +
-        '<div class="relay-word">' + w.deva + '</div></div>';
+        '<div class="relay-word">' + targetDeva(w) + '</div></div>';
     }).join('');
     var left = g.order.filter(function (id) { return g.placed.indexOf(id) < 0; }).map(function (id) {
       var w = byId(cfg, id);
       var cls = 'vocab-item-card relay-slot' + (g.wrong === id ? ' wrong-card' : '');
       return '<button type="button" class="' + cls + '"' + call(cfg, 'relayTap', id) + '>' +
-        '<div class="relay-word">' + w.deva + '</div></button>';
+        '<div class="relay-word">' + targetDeva(w) + '</div></button>';
     }).join('');
     return K.topBar(
       K.pill(tx({ ru: 'Выложено', en: 'Placed' }) + ': ' + g.placed.length + '/' + N) + ' ' + scorePills(cfg, g),
@@ -1292,8 +1312,11 @@
         (g.wrong ? '<div style="margin-top:0.6rem;color:#dc2626;font-weight:800;">✕ ' +
           tx({ ru: 'Не в том порядке — ход переходит.', en: 'Wrong order — the turn passes.' }) + '</div>' : '') +
         '<div style="margin-top:0.85rem;font-size:0.88rem;color:var(--text-secondary);">' +
-          tx({ ru: 'На карточках — сами числительные словами. Выложите их по порядку: один, два, три… Игроки ходят по одному слову; ошибка передаёт ход.',
-               en: 'The cards show the numerals themselves in words. Lay them out in order: one, two, three… Players take one word each; a miss passes the turn.' }) + '</div>');
+          (cfg.verbFocus
+            ? tx({ ru: 'На карточках — глаголы. Выложите их в исходном порядке предложений урока. Игроки ходят по одному глаголу; ошибка передаёт ход.',
+                   en: 'The cards show verbs. Lay them out in the original sentence order of the lesson. Players take one verb each; a miss passes the turn.' })
+            : tx({ ru: 'На карточках — сами числительные словами. Выложите их по порядку: один, два, три… Игроки ходят по одному слову; ошибка передаёт ход.',
+                   en: 'The cards show the numerals themselves in words. Lay them out in order: one, two, three… Players take one word each; a miss passes the turn.' })) + '</div>');
   }
 
   /* ======================================================= 28. CO-OP MEMORY
@@ -1368,7 +1391,7 @@
       var inner;
       if (c.kind === 'pic') inner = K.svgBox(w, 62);
       else if (c.kind === 'trap') inner = K.WORD_CARD_HTML(c.trap.deva);
-      else inner = K.WORD_CARD_HTML(bareOn ? K.memoryStemDeva(w) : w.deva);
+      else inner = K.WORD_CARD_HTML(bareOn ? K.memoryStemDeva(w) : targetDeva(w));
       var back = '<span class="memory-card-back-emblem memory-coord">' + K.cellName(idx, cols) + '</span>';
       return '<button type="button" class="' + cls + '"' + call(cfg, 'coopFlip', String(idx)) + '>' +
         (flipped ? inner : back) + '</button>';
@@ -1498,7 +1521,7 @@
           ? (numeric
             ? '<div style="margin-top:0.9rem;font-weight:800;">' +
                 tx({ ru: 'Назовите слово вслух — и покажите, сколько это', en: 'Say the word aloud and show how many that is' }) + '</div>' +
-              '<div class="ttt-ask-word">' + askW.deva + '</div>' +
+              '<div class="ttt-ask-word">' + targetDeva(askW) + '</div>' +
               '<div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.15rem;">' +
                 tx({ ru: 'Варианты A–D — это количество', en: 'Options A–D show the quantity' }) + '</div>' +
               K.optGrid(shuffle([askW].concat(K.others(cfg, askW.id, 3))).map(function (o, i) {
@@ -1808,7 +1831,7 @@
      меньше — там каждый двойник отнимает место у настоящих слов. */
   function placeTwins(grid, n, cfg) {
     var out = [], usedText = {}, real = {};
-    cfg.words.forEach(function (w) { real[w.deva] = true; });
+    cfg.words.forEach(function (w) { real[targetDeva(w)] = true; });
     /* сколько двойников пытаемся поставить: на большом поле — по два на слово,
        на малом — хотя бы два-три, иначе игра снова становится «прочитай слово» */
     var perWord = n >= 9 ? 2 : (n >= 7 ? 1 : 1);
@@ -2204,14 +2227,14 @@
       : '<div class="ws-legend-row">' + g.places.map(function (p) {
           var w = byId(cfg, p.id);
           return '<span class="ws-legend' + (g.found[p.id] ? ' done' : '') + '">' +
-            (g.found[p.id] ? '✓ ' : '') + devaSpan(w.deva) + '</span>';
+            (g.found[p.id] ? '✓ ' : '') + devaSpan(targetDeva(w)) + '</span>';
         }).join('') + '</div>';
     var twinNote = '';
     if (g.twinsMiss && Object.keys(g.twinsMiss).length) {
       var lastTwin = null;
       g.twins.forEach(function (t, ti) { if (g.twinsMiss[ti]) lastTwin = t; });
       if (lastTwin) {
-        var trueWord = byId(cfg, lastTwin.id).deva;
+        var trueWord = targetDeva(byId(cfg, lastTwin.id));
         var kind = TWIN_KINDS[lastTwin.kind] || TWIN_KINDS.length;
         var diff = lastTwin.from && lastTwin.to ? ' (' + lastTwin.from + ' → ' + lastTwin.to + ')'
           : lastTwin.to ? ' (' + tx({ ru: 'добавлена ' + lastTwin.to, en: 'added ' + lastTwin.to }) + ')'
@@ -2232,7 +2255,7 @@
         tx({ ru: 'Ловушки на этом поле — не слова урока:', en: 'Near-misses on this board — not lesson words:' }) +
         '</div>' + g.twins.map(function (t) {
           /* если список слов спрятан, не выдаём и настоящее слово — только ловушку */
-          var right = g.hideWords ? '' : ' <span class="ws-twin-vs">≠</span> ' + devaSpan(byId(cfg, t.id).deva);
+          var right = g.hideWords ? '' : ' <span class="ws-twin-vs">≠</span> ' + devaSpan(targetDeva(byId(cfg, t.id)));
           return '<div class="ws-twin-item">' + devaSpan(t.parts.join('')) + right +
             ' — ' + tx(TWIN_KINDS[t.kind] || TWIN_KINDS.length) + '</div>';
         }).join('') + '</div>';
@@ -2843,6 +2866,21 @@
                en: 'A point for the right box; a miss drops the word into the pile.' }
     },
     flashcount: {
+      adapt: function (cfg) {
+        if (!cfg.verbFocus) return null;
+        return {
+          aim: { ru: 'Узнать глагол по картинке с одного взгляда.',
+                 en: 'Recognise the verb from the picture at a glance.' },
+          how: { ru: ['Картинка вспыхивает примерно на полсекунды и закрывается.',
+                      'Выберите глагол, который соответствует действию: варианты — все глаголы урока.',
+                      '🔄 «Ещё раз» — показать картинку заново.'],
+                 en: ['The picture flashes for about half a second and is covered.',
+                      'Choose the verb that matches the action: the options are all the verbs of the lesson.',
+                      '🔄 “Again” shows the picture once more.'] },
+          score: { ru: 'Очко за верный глагол; ошибка кладёт слово в копилку. 🔑 ключ учителя оставляет картинку открытой.',
+                   en: 'A point for the right verb; a miss drops the word into the pile. 🔑 keeps the picture open.' }
+        };
+      },
       aim: { ru: 'Сосчитать с одного взгляда, как в жизни, а не пересчитывая пальцем.',
              en: 'Count at a glance, the way you do in real life, without pointing at each one.' },
       how: { ru: ['Картинка вспыхивает примерно на полсекунды и закрывается.',
@@ -2937,6 +2975,24 @@
               en: 'The core pair game: one speaks, the other understands, and back again. 🔑 shows the answer so the judge cannot go wrong.' }
     },
     orderrelay: {
+      adapt: function (cfg) {
+        if (!cfg.verbFocus) return null;
+        return {
+          aim: { ru: 'Выложить глаголы урока в исходном порядке предложений.',
+                 en: 'Lay the lesson verbs out in the original sentence order.' },
+          how: { ru: ['Внизу — все глаголы вперемешку, сверху — полка для ответов.',
+                      'Нажимайте глагол в том порядке, в котором он стоит в предложениях урока.',
+                      'Верно — глагол встаёт на полку и звучит; неверно — ход переходит.',
+                      'Цель — выложить все восемь глаголов по порядку урока.'],
+                 en: ['Below are all the verbs, shuffled; above is the shelf for your answers.',
+                      'Press the verb in the order in which it appears in the lesson sentences.',
+                      'Right — the verb goes on the shelf and is spoken; wrong — the turn passes.',
+                      'The aim is to lay out all eight verbs in lesson order.'] },
+          score: { ru: 'Очко за каждое верно поставленное слово.', en: 'A point for every word placed correctly.' },
+          pair: { ru: 'Игроки ходят по одному глаголу: верно — ходишь снова, неверно — ход сопернику.',
+                  en: 'Players take one verb each: right and you go again, wrong and the turn passes.' }
+        };
+      },
       aim: { ru: 'Порядок счёта: выложить числительные одно за другим, как они идут.',
              en: 'The order of counting: lay the numerals out one after another as they come.' },
       how: { ru: ['Внизу — все слова вперемешку, сверху — полка, куда они выкладываются по порядку счёта: 1, 2, 3…',

@@ -184,6 +184,9 @@ var SAL = (window.SAL = window.SAL || {});
     }
     return out;
   }
+  /* Lesson data files may need the same conversion when they derive a field
+     (for example the IAST of a generated typo sentence) from Devanagari. */
+  SAL.devaToIast = devaToIast;
 
   /* Приводим строку (IAST, деванагари или латиницу) к одному скелету:
      sirsa / śīrṣa / शीर्ष → 'sirsa'. Диакритика снимается через NFD. */
@@ -528,6 +531,22 @@ var SAL = (window.SAL = window.SAL || {});
   function devaLabel(w, size) {
     return '<div class="vocab-deva"' + (size ? ' style="font-size:' + size + '"' : '') + '>' + w.deva + '</div>';
   }
+  /* Sentence lessons can name the verb separately while retaining the full
+     sentence in deva/iast for the cards.  These helpers are deliberately
+     opt-in: words without verbDeva keep the old behaviour exactly. */
+  function practiceDeva(w) { return w && w.verbDeva ? w.verbDeva : (w ? w.deva : ''); }
+  function practiceIast(w) { return w && w.verbIast ? w.verbIast : (w ? w.iast : ''); }
+  function maskedIast(w, revealed) {
+    if (w && w.verbDeva && !revealed) return (w.verbPrefixIast || '') + '_';
+    return w ? w.iast : '';
+  }
+  function translationNote(w) {
+    /* Only the supplied Russian meanings are shown.  No English translation
+       is invented for sentence cards that do not have one. */
+    if (!w || !w.verbDeva || !w.meaningRu || L() !== 'ru') return '';
+    return '<div class="vocab-meaning" style="margin-top:0.35rem;">' +
+      w.meaningRu + '</div>';
+  }
   /* --------------------------------------------------------------- masked word */
   /* Закрытая часть слова (игра «Закрыто квадратом»). По умолчанию закрыт
      только конец существительного: w.maskedPrefix + w.maskedHidden.
@@ -551,10 +570,13 @@ var SAL = (window.SAL = window.SAL || {});
     return w._adjCut;
   }
   function hasBothMask(cfg) {
-    if (!cfg || !cfg.words || !cfg.words.length) return false;
+    if (!cfg || !cfg.words || !cfg.words.length || cfg.verbFocus) return false;
     return cfg.words.every(function (w) { return adjCut(w) >= 1; });
   }
   function maskedParts(w, both) {
+    /* In a sentence lesson the mask is the complete third word (the verb),
+       never just the final noun ending. */
+    if (w && w.verbDeva) return [{ t: w.verbPrefixDeva || w.maskedPrefix }, { m: w.verbDeva }];
     if (!both) return [{ t: w.maskedPrefix }, { m: w.maskedHidden }];
     var cut = adjCut(w);
     if (cut < 1) return [{ t: w.maskedPrefix }, { m: w.maskedHidden }];
@@ -848,7 +870,8 @@ var SAL = (window.SAL = window.SAL || {});
     L11: { ru: 'Урок 17: Десятки 60–100', en: 'Lesson 17: Tens 60–100' },
     LAN: { ru: 'Урок 18: Цветные животные Бхагаватам', en: 'Lesson 18: Coloured Beasts of the Bhāgavata' },
     PAN: { ru: 'Урок 19: Животные Панчатантра', en: 'Lesson 19: Animals of the Pañcatantra' },
-    PAN2: { ru: 'Урок 20: Животные Панчатантра — 2', en: 'Lesson 20: Animals of the Pañcatantra — 2' }
+    PAN2: { ru: 'Урок 20: Животные Панчатантра — 2', en: 'Lesson 20: Animals of the Pañcatantra — 2' },
+    PAN3: { ru: 'Урок 21: Глаголы Панчатантра — 3', en: 'Lesson 21: Verbs of the Pañcatantra — 3' }
   };
   /* every lesson of the site in one list: the engine lessons + the standalone 12-word one */
   function navRows() {
@@ -1520,7 +1543,9 @@ var SAL = (window.SAL = window.SAL || {});
        картинке животное не узнавалось. */
       '<div class="vocab-svg-box"' + (large ? ' style="width:200px;height:200px;"' : ' style="width:180px;height:180px;"') + '>' + w.svg + '</div>' +
       word +
-      '<div class="vocab-iast"' + (large ? ' style="font-size:0.98rem;"' : '') + '>' + w.iast + '</div>' +
+      '<div class="vocab-iast"' + (large ? ' style="font-size:0.98rem;"' : '') + '>' +
+        (st.pres.maskMode ? maskedIast(w, rev) : w.iast) + '</div>' +
+      translationNote(w) +
       '</div>';
   }
 
@@ -1618,7 +1643,8 @@ var SAL = (window.SAL = window.SAL || {});
         '<span class="game-score-pill" style="position:absolute;top:0.65rem;left:0.65rem;">#' + activePin.num + ' / ' + allPins.length + '</span>' +
         '<button type="button" class="vocab-audio-btn" title="🔊" onclick="event.stopPropagation(); SAL.speak(\'' + w.ttsText + '\')">🔊</button>' +
         '<div class="vocab-svg-box" style="width:200px;height:200px;margin-bottom:0.5rem;">' + w.svg + '</div>' +
-        wordHtml + '<div class="vocab-iast" style="font-size:1rem;">' + w.iast + '</div>' +
+        wordHtml + '<div class="vocab-iast" style="font-size:1rem;">' +
+          (st.pres.maskMode ? maskedIast(w, !!st.pres.revealed[w.id]) : w.iast) + '</div>' + translationNote(w) +
         '<div style="display:flex;justify-content:center;gap:0.6rem;margin-top:0.75rem;" onclick="event.stopPropagation();">' +
         chip(cfg, 'hotspotStep', '-1', '←') +
         '<button type="button" class="chip-btn active" onclick="SAL.speak(\'' + w.ttsText + '\')">🔊</button>' +
@@ -1639,7 +1665,7 @@ var SAL = (window.SAL = window.SAL || {});
           '\'); SAL.do(\'' + cfg.key + '\',\'audioHear\',\'' + w.id + '\')">🔊</button>' +
         '<div class="vocab-svg-box">' + w.svg + '</div>' +
         (revealed
-          ? '<div class="vocab-deva" style="color:#15803d;">' + w.deva + '</div><div class="vocab-iast">' + w.iast + '</div>'
+          ? '<div class="vocab-deva" style="color:#15803d;">' + w.deva + '</div><div class="vocab-iast">' + w.iast + '</div>' + translationNote(w)
           : '<div style="margin-top:0.35rem;"><span class="chip-btn' + (heard ? ' active' : '') +
             '" style="font-size:0.8rem;padding:0.3rem 0.65rem;">' + (heard ? show : listen) + '</span></div>') +
         '</div>';
@@ -1788,7 +1814,7 @@ var SAL = (window.SAL = window.SAL || {});
   };
 
   function wordBtn(cfg, w, action, value, cls, letter) {
-    return optBtn(cfg, action, value, w.deva + iastSpan(w.iast), cls, letter);
+    return optBtn(cfg, action, value, practiceDeva(w) + iastSpan(practiceIast(w)), cls, letter);
   }
   function optGrid(items) {
     return '<div class="quiz-options-grid">' + items + '</div>';
@@ -1846,7 +1872,7 @@ var SAL = (window.SAL = window.SAL || {});
         return '<div class="vocab-item-card" onclick="SAL.do(\'' + cfg.key + '\',\'maskedReveal\',\'' + w.id + '\')">' +
           '<button type="button" class="vocab-audio-btn" title="🔊" onclick="event.stopPropagation(); SAL.speak(\'' + w.ttsText + '\')">🔊</button>' +
           maskedMarkup(w, rev, '1.6rem', both) +
-          '<div class="vocab-iast">' + w.iast + '</div>' +
+          '<div class="vocab-iast">' + maskedIast(w, rev) + '</div>' +
           '<div style="margin-top:0.5rem;">' + svgBox(w, 180) + '</div></div>';
       }).join('');
       return topBar(
@@ -1881,7 +1907,9 @@ var SAL = (window.SAL = window.SAL || {});
         '</div>' +
         vHint +
         '<div style="margin-top:0.85rem;font-size:0.88rem;color:var(--text-secondary);">' +
-          ru('Say the word aloud, then uncover it and grade yourself.', 'Назовите слово вслух, затем откройте его и оцените себя.') + '</div>'
+          (w.verbDeva
+            ? ru('Say the verb aloud, then uncover it and grade yourself.', 'Назовите глагол вслух, затем откройте его и оцените себя.')
+            : ru('Say the word aloud, then uncover it and grade yourself.', 'Назовите слово вслух, затем откройте его и оцените себя.')) + '</div>'
       );
   }
 
@@ -1898,8 +1926,8 @@ var SAL = (window.SAL = window.SAL || {});
       centerCard(
         '<div class="flashcard-box" onclick="SAL.do(\'' + cfg.key + '\',\'fcFlip\')" style="cursor:pointer;">' +
         (g.flipped
-          ? '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;color:var(--text-primary);">' + w.deva + '</div>' +
-            '<div class="vocab-iast" style="font-size:1.05rem;">' + w.iast + '</div>'
+          ? '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;color:var(--text-primary);">' + practiceDeva(w) + '</div>' +
+            '<div class="vocab-iast" style="font-size:1.05rem;">' + practiceIast(w) + '</div>'
           : svgBox(w, 280)) +
         '</div>' +
         '<div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">' +
@@ -1937,7 +1965,7 @@ var SAL = (window.SAL = window.SAL || {});
       if (c.deva === g.redPick) cls = 'wrong';
       return optBtn(cfg, 'gapPick', c.deva, c.deva + iastSpan(c.iast), cls, idx);
     }).join('');
-    return topBar(pill(ru('Word', 'Слово') + ' ' + (g.i + 1) + '/' + N) + ' ' + pill(ru('Score', 'Счёт') + ': ' + g.score),
+    return topBar(pill((w.verbDeva ? ru('Verb', 'Глагол') : ru('Word', 'Слово')) + ' ' + (g.i + 1) + '/' + N) + ' ' + pill(ru('Score', 'Счёт') + ': ' + g.score),
       chip(cfg, 'restart', 'gaps', '↺')) +
       vRow +
       centerCard(
@@ -1995,10 +2023,10 @@ var SAL = (window.SAL = window.SAL || {});
     return topBar(pill(ru('Word', 'Слово') + ' ' + (g.i + 1) + '/' + N) + ' ' + pill(ru('Score', 'Счёт') + ': ' + g.score),
       chip(cfg, 'restart', 'wordquiz', '↺')) +
       centerCard(
-        '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + w.deva + '</div>' +
-        '<div class="iast-text" style="margin-bottom:0.9rem;">' + w.iast + '</div>' +
+        '<div style="font-family:var(--font-deva);font-size:2.6rem;font-weight:700;">' + practiceDeva(w) + '</div>' +
+        '<div class="iast-text" style="margin-bottom:0.9rem;">' + practiceIast(w) + '</div>' +
         '<div style="font-size:0.9rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.75rem;">' +
-        ru('Find the picture', 'Найдите картинку') + '</div>' +
+        (w.verbDeva ? ru('Find the picture for this verb', 'Найдите картинку с этим глаголом') : ru('Find the picture', 'Найдите картинку')) + '</div>' +
         optGrid(btns) +
         (g.answered ? answerFeedback(cfg, g, w, 'wordquizNext') : '')
       );
@@ -2040,8 +2068,8 @@ var SAL = (window.SAL = window.SAL || {});
       if (g.matched[t.id]) cls = 'matched';
       if (g.sel === idx) cls += ' selected';
       var inner = t.kind === 'pic' ? svgBox(w, 190) :
-        '<div style="font-family:var(--font-deva);font-size:1.35rem;font-weight:700;">' + w.deva + '</div>' +
-        '<div class="iast-text">' + w.iast + '</div>';
+        '<div style="font-family:var(--font-deva);font-size:1.35rem;font-weight:700;">' + practiceDeva(w) + '</div>' +
+        '<div class="iast-text">' + practiceIast(w) + '</div>';
       return '<button type="button" class="match-tile ' + cls + '" onclick="SAL.do(\'' + cfg.key + '\',\'tile\',\'' + idx + '\')">' +
         inner + '</button>';
     }).join('');
@@ -2218,7 +2246,7 @@ var SAL = (window.SAL = window.SAL || {});
       var inner;
       if (c.kind === 'pic') inner = svgBox(w, 175);
       else if (c.kind === 'trap') inner = WORD_CARD_HTML(c.trap.deva);
-      else inner = WORD_CARD_HTML(bareOn ? memoryStemDeva(w) : w.deva);
+      else inner = WORD_CARD_HTML(bareOn ? memoryStemDeva(w) : practiceDeva(w));
       var back = '<span class="memory-card-back-emblem memory-coord">' + cellName(idx, cols) + '</span>';
       return '<button type="button" class="memory-card ' + cls + '" onclick="SAL.do(\'' + cfg.key + '\',\'tile\',\'' + idx + '\')">' +
         (flipped ? inner : back) + '</button>';
@@ -2510,9 +2538,13 @@ var SAL = (window.SAL = window.SAL || {});
     var ok = function (t) { return !used[t] && !realSet[t]; };
     var own = w.typoDeva && w.typoDeva !== w.deva ? w.typoDeva : null;
     var out = own && ok(own) ? [own] : [];
-    oneLetterSwaps(w.deva).forEach(function (t) {
-      if (!ok(t) || out.indexOf(t) >= 0) return;
-      out.push(t);
+    /* In a sentence lesson only the third word (the verb) is edited.  The
+       colour and noun stay visible, so a typo can never turn into a noun-ending
+       exercise by accident. */
+    oneLetterSwaps(w.verbDeva || w.deva).forEach(function (t) {
+      var full = w.verbDeva ? (w.verbPrefixDeva || '') + t : t;
+      if (!ok(full) || out.indexOf(full) >= 0) return;
+      out.push(full);
     });
     return out;
   }
@@ -2700,8 +2732,10 @@ var SAL = (window.SAL = window.SAL || {});
         if (g.wrong[w.id]) style = 'border-color:#dc2626;background:#fef2f2;color:#b91c1c;';
       }
       var shown = (bare && bareDisplay(w)) || w;
+      var shownDeva = bare ? shown.deva : practiceDeva(w);
+      var shownIast = bare ? shown.iast : practiceIast(w);
       return '<button type="button" class="' + cls + '" style="' + style + '" onclick="SAL.do(\'' + cfg.key + '\',\'catToggle\',\'' + w.id + '\')">' +
-        shown.deva + iastSpan(shown.iast) + '</button>';
+        shownDeva + iastSpan(shownIast) + '</button>';
     }).join('');
     /* по умолчанию окончания видны; кнопка прячет их — род приходится вспоминать */
     var bareChip = canBare
@@ -2757,12 +2791,12 @@ var SAL = (window.SAL = window.SAL || {});
       if (c === g.redPick) cls = 'wrong';
       return optBtn(cfg, 'spellPick', c, '<span style="font-family:var(--font-deva);font-size:1.35rem;font-weight:700;">' + c + '</span>', cls, idx);
     }).join('');
-    return topBar(pill(ru('Word', 'Слово') + ' ' + (g.i + 1) + '/' + N) + ' ' + pill(ru('Score', 'Счёт') + ': ' + g.score),
+    return topBar(pill((w.verbDeva ? ru('Verb', 'Глагол') : ru('Word', 'Слово')) + ' ' + (g.i + 1) + '/' + N) + ' ' + pill(ru('Score', 'Счёт') + ': ' + g.score),
       chip(cfg, 'restart', 'spelling', '↺')) +
       centerCard(
         '<div style="margin-bottom:0.5rem;">' + svgBox(w, 230) + '</div>' +
         '<div style="font-family:var(--font-deva);font-size:2.4rem;font-weight:700;letter-spacing:0.06em;">' + w.missingDisplay + '</div>' +
-        '<div class="iast-text" style="margin-bottom:1rem;">' + w.iast + '</div>' +
+        '<div class="iast-text" style="margin-bottom:1rem;">' + (w.missingIast || w.iast) + '</div>' +
         optGrid(btns) +
         (g.answered
           ? answerFeedback(cfg, g, w, 'spellingNext')
@@ -2802,10 +2836,10 @@ var SAL = (window.SAL = window.SAL || {});
       chip(cfg, 'restart', 'truefalse', '↺')) +
       centerCard(
         '<div style="margin-bottom:0.75rem;">' + svgBox(w, 280) + '</div>' +
-        '<div style="font-family:var(--font-deva);font-size:2.4rem;font-weight:700;">' + shown.deva + '</div>' +
-        '<div class="iast-text" style="margin-bottom:1rem;">' + shown.iast + '</div>' +
+        '<div style="font-family:var(--font-deva);font-size:2.4rem;font-weight:700;">' + practiceDeva(shown) + '</div>' +
+        '<div class="iast-text" style="margin-bottom:1rem;">' + practiceIast(shown) + '</div>' +
         '<div style="font-size:0.9rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.75rem;">' +
-        ru('Does the word match the picture?', 'Слово подходит к картинке?') + '</div>' +
+        (shown.verbDeva ? ru('Does this verb match the picture?', 'Глагол подходит к картинке?') : ru('Does the word match the picture?', 'Слово подходит к картинке?')) + '</div>' +
         '<div class="quiz-options-grid">' +
         optBtn(cfg, 'tfAnswer', 'yes', '<span style="font-family:var(--font-deva);font-size:1.5rem;">आम्</span> ' + ru('Yes', 'Да'), clsYes, 0) +
         optBtn(cfg, 'tfAnswer', 'no', '<span style="font-family:var(--font-deva);font-size:1.5rem;">न</span> ' + ru('No', 'Нет'), clsNo, 1) +
@@ -4302,6 +4336,7 @@ var SAL = (window.SAL = window.SAL || {});
     optBtn: optBtn, chip: chip, topBar: topBar, pill: pill, stage: stage,
     centerCard: centerCard, svgBox: svgBox, finalScreen: finalScreen, optGrid: optGrid,
     wordBtn: wordBtn, letterBadge: letterBadge, LETTERS: LETTERS,
+    practiceDeva: practiceDeva, practiceIast: practiceIast,
     cellName: cellName, memoryCols: memoryCols,
     /* «Мемори вдвоём» повторяет игру 7 один в один: те же карточки, ловушки,
        режим основы, пауза на промах и размер поля */
