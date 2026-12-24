@@ -1,5 +1,5 @@
 /**
- * LESSON 20 · पञ्चतन्त्रे पशवः · "More Animals of the Pañcatantra" (8 phrases)
+ * LESSON 20 · पशवः — 2 · "More Animals" (8 phrases)
  * The same PPP lesson as lesson 19, with eight framed pictures from the new
  * user-supplied illustration.
  *
@@ -95,8 +95,8 @@ var P20_WORDS = [
   }),
   p20Word({
     id: 'jambuka', deva: 'नीलः जम्बुकः', iast: 'nīlaḥ jambukaḥ',
-    meaningRu: 'синий шакал (знаменитый персонаж из «Панчатантры»)',
-    meaningEn: 'blue jackal (the famous character from the Pañcatantra)',
+    meaningRu: 'синий шакал (знаменитый персонаж)',
+    meaningEn: 'blue jackal (a famous character)',
     gender: 'm', fill: '#2563EB',
     bareDeva: 'नील जम्बुक', bareIast: 'nīla jambuka',
     /* ज → झ: one consonant from the same varga */
@@ -204,16 +204,16 @@ function p20PosterPins() {
 SAL.registerLesson({
   key: 'PAN2',
   num: 20,
-  titleDeva: 'पञ्चतन्त्रे पशवः — 2',
-  titleRu: 'Животные Панчатантра — 2',
-  titleEn: 'Animals of the Pañcatantra — 2',
+  titleDeva: 'पशवः — 2',
+  titleRu: 'Животные — 2',
+  titleEn: 'Animals — 2',
   topicRu: 'восемь фраз «цвет + животное»: ворон, заяц, шакал, лебедь, филин, конь, мышь и слон',
   topicEn: 'eight colour + animal phrases: crow, hare, jackal, swan, eagle-owl, horse, mouse and elephant',
-  introRu: 'Двадцатый урок — восемь фраз «цвет + животное» по новой иллюстрации <strong>Панчатантра</strong>. Отдельных животных без цвета нет: <code>कृष्णः वायसः</code> «черный ворон (ворона)», <code>श्वेतः शशकः</code> «белый заяц (кролик)», <code>नीलः जम्बुकः</code> «синий шакал (знаменитый персонаж из «Панчатантры»)», <code>श्वेतः हंसः</code> «белый лебедь», <code>धूसरः उलूकः</code> «серый филин (серая сова; в санскрите слово ulūka мужского рода)», <code>श्वेतः हयः</code> «белый конь», <code>धूसरः मूषकः</code> «серый мышонок (серая мышь / крыса; в санскрите слово mūṣaka мужского рода)» и <code>धूसरः गजः</code> «серый слон». Картинки вырезаны по границам восьми рамок исходной иллюстрации. Цвет стоит впереди и согласуется с существительным: оба слова мужского рода и кончаются на <code>-ः</code>.',
-  introEn: 'The twentieth lesson is eight colour + animal phrases from a new <strong>Pañcatantra</strong> illustration. There are no animals on their own: <code>kṛṣṇaḥ vāyasaḥ</code> “black crow (crow)”, <code>śvetaḥ śaśakaḥ</code> “white hare (rabbit)”, <code>nīlaḥ jambukaḥ</code> “blue jackal (the famous character from the Pañcatantra)”, <code>śvetaḥ haṁsaḥ</code> “white swan”, <code>dhūsaraḥ ulūkaḥ</code> “grey eagle-owl (grey owl; in Sanskrit ulūka is masculine)”, <code>śvetaḥ hayaḥ</code> “white horse”, <code>dhūsaraḥ mūṣakaḥ</code> “grey mouse (mouse / rat; in Sanskrit mūṣaka is masculine)” and <code>dhūsaraḥ gajaḥ</code> “grey elephant”. The pictures are separate crops of the eight frames in the supplied illustration. The colour comes first and agrees with the noun: both words are masculine and end in <code>-aḥ</code>.',
+  introRu: 'Двадцатый урок — восемь фраз «цвет + животное» по новой иллюстрации. Отдельных животных без цвета нет: <code>कृष्णः वायसः</code> «черный ворон (ворона)», <code>श्वेतः शशकः</code> «белый заяц (кролик)», <code>नीलः जम्बुकः</code> «синий шакал (знаменитый персонаж)», <code>श्वेतः हंसः</code> «белый лебедь», <code>धूसरः उलूकः</code> «серый филин (серая сова; в санскрите слово ulūka мужского рода)», <code>श्वेतः हयः</code> «белый конь», <code>धूसरः मूषकः</code> «серый мышонок (серая мышь / крыса; в санскрите слово mūṣaka мужского рода)» и <code>धूसरः गजः</code> «серый слон». Картинки вырезаны по границам восьми рамок исходной иллюстрации. Цвет стоит впереди и согласуется с существительным: оба слова мужского рода и кончаются на <code>-ः</code>.',
+  introEn: 'The twentieth lesson is eight colour + animal phrases from a new illustration. There are no animals on their own: <code>kṛṣṇaḥ vāyasaḥ</code> “black crow (crow)”, <code>śvetaḥ śaśakaḥ</code> “white hare (rabbit)”, <code>nīlaḥ jambukaḥ</code> “blue jackal (a famous character)”, <code>śvetaḥ haṁsaḥ</code> “white swan”, <code>dhūsaraḥ ulūkaḥ</code> “grey eagle-owl (grey owl; in Sanskrit ulūka is masculine)”, <code>śvetaḥ hayaḥ</code> “white horse”, <code>dhūsaraḥ mūṣakaḥ</code> “grey mouse (mouse / rat; in Sanskrit mūṣaka is masculine)” and <code>dhūsaraḥ gajaḥ</code> “grey elephant”. The pictures are separate crops of the eight frames in the supplied illustration. The colour comes first and agrees with the noun: both words are masculine and end in <code>-aḥ</code>.',
   aim: {
     ru: {
-      main: 'Ввести и отработать восемь словосочетаний «цвет + животное» мужского рода на материале Панчатантра в контексте описания животных.',
+      main: 'Ввести и отработать восемь словосочетаний «цвет + животное» мужского рода в контексте описания животных.',
       subs: [
         'Отработать согласование мужского рода -ः у цвета и существительного: कृष्णः वायसः.',
         'Уточнить звуки ṣ / ś, долгие гласные и сочетания согласных в новых словах.',
@@ -221,7 +221,7 @@ SAL.registerLesson({
       ]
     },
     en: {
-      main: 'To introduce and practise eight masculine colour + animal phrases from the Pañcatantra in the context of describing animals.',
+      main: 'To introduce and practise eight masculine colour + animal phrases in the context of describing animals.',
       subs: [
         'To drill the masculine ending -aḥ on the colour and the noun: kṛṣṇaḥ vāyasaḥ.',
         'To clarify ṣ / ś, long vowels and consonant clusters in the new words.',
@@ -268,9 +268,9 @@ SAL.registerLesson({
   hotspots: {
     figures: [
       {
-        key: 'panchatantra-more',
-        captionRu: 'Восемь животных Панчатантра: цвет и животное вместе',
-        captionEn: 'Eight Pañcatantra animals: a colour and an animal together',
+        key: 'animals-more',
+        captionRu: 'Восемь животных: цвет и животное вместе',
+        captionEn: 'Eight animals: a colour and an animal together',
         viewBox: '0 0 320 220',
         art: p20PosterArt(),
         pins: p20PosterPins()

@@ -1,5 +1,5 @@
 /**
- * LESSON 22 · फलानि — 4 · "Fruits of the Pañcatantra"
+ * LESSON 22 · फलानि — 4 · "Fruits"
  *
  * Eight two-word colour + fruit phrases from the supplied four-by-two
  * illustration. The Devanagari and IAST forms below are the supplied forms,
@@ -186,15 +186,15 @@ SAL.registerLesson({
   key: 'PAN4',
   num: 22,
   titleDeva: 'फलानि — 4',
-  titleRu: 'Фрукты Панчатантра — 4',
-  titleEn: 'Fruits of the Pañcatantra — 4',
+  titleRu: 'Фрукты — 4',
+  titleEn: 'Fruits — 4',
   topicRu: 'восемь двусловных фраз «цвет + фрукт» без сандхи и глаголов',
   topicEn: 'eight two-word colour + fruit phrases, without sandhi or verbs',
-  introRu: 'Двадцать второй урок — восемь двусловных фраз по иллюстрации <strong>Панчатантра</strong>. В каждой фразе ровно два слова: цвет и фрукт. Сандхи нет, глаголов нет. Произносите каждую фразу целиком, сохраняя пробел между словами. Картинки вырезаны по границам восьми рамок исходной иллюстрации.',
-  introEn: 'The twenty-second lesson has eight two-word phrases from a <strong>Pañcatantra</strong> illustration. Each phrase has exactly two words: a colour and a fruit. There is no sandhi and no verb. Say each phrase in full, keeping the space between the words. The pictures are separate crops of the eight frames in the supplied illustration.',
+  introRu: 'Двадцать второй урок — восемь двусловных фраз по иллюстрации. В каждой фразе ровно два слова: цвет и фрукт. Сандхи нет, глаголов нет. Произносите каждую фразу целиком, сохраняя пробел между словами. Картинки вырезаны по границам восьми рамок исходной иллюстрации.',
+  introEn: 'The twenty-second lesson has eight two-word phrases from an illustration. Each phrase has exactly two words: a colour and a fruit. There is no sandhi and no verb. Say each phrase in full, keeping the space between the words. The pictures are separate crops of the eight frames in the supplied illustration.',
   aim: {
     ru: {
-      main: 'Ввести и отработать восемь двусловных фраз «цвет + фрукт» на иллюстрации Панчатантра, сохраняя исходные формы без сандхи.',
+      main: 'Ввести и отработать восемь двусловных фраз «цвет + фрукт» на иллюстрации, сохраняя исходные формы без сандхи.',
       subs: [
         'Вспоминать обе части фразы, не склеивая слова.',
         'Проверять написание долгих гласных и согласных.',
@@ -202,7 +202,7 @@ SAL.registerLesson({
       ]
     },
     en: {
-      main: 'To introduce and practise eight two-word colour + fruit phrases in the context of the Pañcatantra illustration while preserving the supplied forms without sandhi.',
+      main: 'To introduce and practise eight two-word colour + fruit phrases in the context of the illustration while preserving the supplied forms without sandhi.',
       subs: [
         'To recall both parts of a phrase without joining the words.',
         'To check the spelling of long vowels and consonants.',
@@ -243,7 +243,7 @@ SAL.registerLesson({
   hotspots: {
     figures: [
       {
-        key: 'panchatantra-fruits',
+        key: 'fruits-figure',
         captionRu: 'Восемь кадров иллюстрации',
         captionEn: 'Eight frames of the illustration',
         viewBox: '0 0 320 220',

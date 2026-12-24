@@ -81,9 +81,9 @@ sanskrit-in-action/
 ├── lesson7.js        # Lesson 11 · सङ्ख्याः — 5 numerals 16–20: षोडश, सप्तदश, अष्टादश, नवदश, विंशतिः
 ├── lesson8.js        # Lesson 12 · सङ्ख्याः — 5 tens 10–50: दश, विंशतिः, त्रिंशत्, चत्वारिंशत्, पञ्चाशत्
 ├── lesson9.js        # Lesson 13 · सङ्ख्याः — 5 tens 60–100: षष्टिः, सप्ततिः, अशीतिः, नवतिः, शतम्
-├── lesson-panch20.js # Lesson 20 · Animals of the Pañcatantra — 2: eight colour + animal phrases
-├── lesson-panch21.js # Lesson 21 · Verbs of the Pañcatantra — 3: eight colour + animal + verb phrases
-├── lesson-panch22.js # Lesson 22 · Fruits of the Pañcatantra — 4: eight two-word colour + fruit phrases
+├── lesson-panch20.js # Lesson 20 · Animals — 2: eight colour + animal phrases
+├── lesson-panch21.js # Lesson 21 · Verbs — 3: eight colour + animal + verb phrases
+├── lesson-panch22.js # Lesson 22 · Fruits — 4: eight two-word colour + fruit phrases
 ├── games-extra.js    # 19 extra practice games (solo / pair / word grids), registered via SAL.addGame()
 ├── .nojekyll         # Direct static asset serving on GitHub Pages
 └── README.md         # Project documentation

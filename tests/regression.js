@@ -532,7 +532,7 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
      SAL.lessons.L7.num === 13 && SAL.lessons.L8.num === 14 && SAL.lessons.L9.num === 15 &&
      SAL.lessons.L10.num === 16 && SAL.lessons.L11.num === 17 && SAL.lessons.LAN.num === 18 &&
      SAL.lessons.PAN.num === 19 && SAL.lessons.PAN2.num === 20 && SAL.lessons.PAN3.num === 21 && SAL.lessons.PAN4.num === 22,
-    'номера в данных: Тело = 1, Лицо = 2, Цвета = 3, Ещё цвета = 4, Три рода = 5, рода·цвета = 6, 12 частей = 7, 1–5 = 8, мальчики = 9, девочки = 10, окончания = 11, языки = 12, 6–10 = 13, 11–15 = 14, 16–20 = 15, десятки = 16 и 17, животные = 18, Панчатантра = 19, вторая Панчатантра = 20, глаголы = 21, фрукты = 22');
+    'номера в данных: Тело = 1, Лицо = 2, Цвета = 3, Ещё цвета = 4, Три рода = 5, рода·цвета = 6, 12 частей = 7, 1–5 = 8, мальчики = 9, девочки = 10, окончания = 11, языки = 12, 6–10 = 13, 11–15 = 14, 16–20 = 15, десятки = 16 и 17, животные = 18, Панчатантра = 19, животные — 2 = 20, глаголы = 21, фрукты = 22');
   /* вводный текст называет урок тем же номером, что и слот на странице */
   const ORD_RU = ['', 'Первый', 'Второй', 'Третий', 'Четвёртый', 'Пятый', 'Шестой', 'Седьмой',
     'Восьмой', 'Девятый', 'Десятый', 'Одиннадцатый', 'Двенадцатый', 'Тринадцатый', 'Четырнадцатый',
@@ -598,8 +598,8 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   const ptImages = ['10-kumbhira', '11-kashthakuta', '12-paravata', '13-simha', '14-mriga', '15-marjara', '16-ushtra'];
   ck(SAL.lessons.PAN.words.every((w, i) => w.svg.indexOf('img/' + ptImages[i] + '.webp') >= 0),
     'урок 19: у каждой фразы своя картинка, вырезанная по рамке');
-  ck(/Урок 20: Животные Панчатантра — 2/.test(win.document.getElementById('view-lesson20').textContent),
-    'слот 20 — вторая Панчатантра');
+  ck(/Урок 20: Животные — 2/.test(win.document.getElementById('view-lesson20').textContent),
+    'слот 20 — Животные — 2');
   ck(SAL.lessons.PAN2.words.map(w => w.deva).join(' ') ===
      'कृष्णः वायसः श्वेतः शशकः नीलः जम्बुकः श्वेतः हंसः धूसरः उलूकः श्वेतः हयः धूसरः मूषकः धूसरः गजः',
     'урок 20: ровно восемь заданных фраз «цвет + животное» — ' +
@@ -608,8 +608,8 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
      'kṛṣṇaḥ vāyasaḥ śvetaḥ śaśakaḥ nīlaḥ jambukaḥ śvetaḥ haṁsaḥ dhūsaraḥ ulūkaḥ śvetaḥ hayaḥ dhūsaraḥ mūṣakaḥ dhūsaraḥ gajaḥ',
     'урок 20: IAST каждой фразы совпадает с заданным');
   ck(SAL.lessons.PAN2.words.map(w => w.meaningRu).join('|') ===
-     'черный ворон (ворона)|белый заяц (кролик)|синий шакал (знаменитый персонаж из «Панчатантры»)|белый лебедь|серый филин (серая сова; в санскрите слово ulūka мужского рода)|белый конь|серый мышонок (серая мышь / крыса; в санскрите слово mūṣaka мужского рода)|серый слон',
-    'урок 20: русские переводы и пояснения сохранены дословно');
+     'черный ворон (ворона)|белый заяц (кролик)|синий шакал (знаменитый персонаж)|белый лебедь|серый филин (серая сова; в санскрите слово ulūka мужского рода)|белый конь|серый мышонок (серая мышь / крыса; в санскрите слово mūṣaka мужского рода)|серый слон',
+    'урок 20: русские переводы и пояснения на месте');
   const p20Images = ['17-vayasa', '18-shashaka', '19-jambuka', '20-hamsa', '21-uluka', '22-haya', '23-mushaka', '24-gaja'];
   ck(SAL.lessons.PAN2.words.length === 8 && SAL.lessons.PAN2.words.every((w, i) =>
      w.svg.indexOf('img/' + p20Images[i] + '.webp') >= 0),
@@ -627,7 +627,7 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   const p21Verbs = ['रौति', 'धावति', 'गर्जति', 'पिबति', 'खादति', 'स्वपिति', 'पिपासति', 'मुष्णाति'];
   const p21VerbIast = ['rauti', 'dhāvati', 'garjati', 'pibati', 'khādati', 'svapiti', 'pipāsati', 'muṣṇāti'];
   ck(!!p21 && p21.num === 21 && p21.verbFocus === true &&
-     /Урок 21: Глаголы Панчатантра — 3/.test(win.document.getElementById('view-lesson21').textContent),
+     /Урок 21: Глаголы — 3/.test(win.document.getElementById('view-lesson21').textContent),
     'слот 21 — отдельный урок PAN3 с глаголами');
   ck(p21.words.length === 8 && p21.words.map(w => w.deva).join('|') === p21Deva.join('|'),
     'урок 21: ровно восемь полных трёхсловных предложений, без изменений');
@@ -740,7 +740,7 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   const p22Images = ['33-amram', '34-kadaliphalam', '35-narikelam', '36-dadimam',
     '37-draksaphalam', '38-kharjuram', '39-narangaphalam', '40-jambiram'];
   ck(!!p22 && p22.num === 22 && !p22.verbFocus &&
-     /Урок 22: Фрукты Панчатантра — 4/.test(win.document.getElementById('view-lesson22').textContent),
+     /Урок 22: Фрукты — 4/.test(win.document.getElementById('view-lesson22').textContent),
     'слот 22 — отдельный урок PAN4');
   ck(p22.words.length === 8 && p22.words.map(w => w.deva).join('|') === p22Deva.join('|'),
     'урок 22: ровно восемь заданных фраз в исходном порядке');
@@ -782,6 +782,25 @@ for (const key of ['L2', 'L3', 'L4', 'L5', 'L6', 'LV', 'LT', 'L7', 'L8', 'L9', '
   const p22PosterText = win.document.getElementById('view-lesson22').textContent;
   ck(p22Deva.every(d => p22PosterText.indexOf(d) >= 0) && !/Перевод/.test(p22PosterText),
     'урок 22: на карточках видны только исходные санскритские фразы');
+
+  const lastThreeForbidden = /panchatantra|pañcatantra|панчатантра|панчатантры|पञ्चतन्त्र/i;
+  const lastThree = [SAL.lessons.PAN2, SAL.lessons.PAN3, SAL.lessons.PAN4];
+  const lastThreeData = lastThree.map(cfg => JSON.stringify({
+    titleDeva: cfg.titleDeva, titleRu: cfg.titleRu, titleEn: cfg.titleEn,
+    introRu: cfg.introRu, introEn: cfg.introEn, aim: cfg.aim,
+    words: cfg.words, hotspots: cfg.hotspots
+  })).join('|');
+  const lastThreeRendered = lastThree.map(cfg => {
+    SAL.openLesson(cfg.key);
+    const content = win.document.getElementById('view-lesson' + cfg.num).cloneNode(true);
+    /* Общая навигация и ссылка на предыдущий урок принадлежат уроку 19 и
+       остаются вне области этой правки. */
+    content.querySelectorAll('.ppp-nav-bar, [data-lesson-pager]').forEach(el => el.remove());
+    return content.innerHTML;
+  }).join('|');
+  ck(!lastThreeForbidden.test(lastThreeData) && !lastThreeForbidden.test(lastThreeRendered),
+    'уроки 20–22: слово «Панчатантра» / “Pañcatantra” удалено из данных и видимого текста');
+  SAL.openLesson('PAN4');
 
   const w5list = SAL.lessons.L5.words.map(w => w.deva).join(' ');
   ck(w5list === 'एकः द्वौ त्रयः चत्वारः पञ्च',

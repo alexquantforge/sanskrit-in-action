@@ -1,5 +1,5 @@
 /**
- * LESSON 21 · वाक्यानि — 3 · "Verbs of the Pañcatantra"
+ * LESSON 21 · वाक्यानि — 3 · "Verbs"
  *
  * Eight complete three-word sentences from the user-supplied illustration.
  * The first two words describe the colour and the animal; the third word is
@@ -188,15 +188,15 @@ SAL.registerLesson({
   num: 21,
   verbFocus: true,
   titleDeva: 'वाक्यानि — 3',
-  titleRu: 'Глаголы Панчатантра — 3',
-  titleEn: 'Verbs of the Pañcatantra — 3',
+  titleRu: 'Глаголы — 3',
+  titleEn: 'Verbs — 3',
   topicRu: 'восемь полных трёхсловных предложений «цвет + животное + глагол»',
   topicEn: 'eight complete three-word colour + animal + verb sentences',
-  introRu: 'Двадцать первый урок — восемь полных трёхсловных предложений по иллюстрации <strong>Панчатантра</strong>. В каждой карточке сохранены цвет, животное и действие; третье слово — глагол. Произносите всю фразу, затем вспоминайте только глагол: <code>रौति</code>, <code>धावति</code>, <code>गर्जति</code>, <code>पिबति</code>, <code>खादति</code>, <code>स्वपिति</code>, <code>पिपासति</code> и <code>मुष्णाति</code>. Картинки вырезаны по границам восьми рамок исходной иллюстрации.',
-  introEn: 'The twenty-first lesson has eight complete three-word sentences from a <strong>Pañcatantra</strong> illustration. Every card keeps the colour, the animal and the action; the third word is the verb. Say the whole phrase, then recall the verb: <code>rauti</code>, <code>dhāvati</code>, <code>garjati</code>, <code>pibati</code>, <code>khādati</code>, <code>svapiti</code>, <code>pipāsati</code> and <code>muṣṇāti</code>. The pictures are separate crops of the eight frames in the supplied illustration.',
+  introRu: 'Двадцать первый урок — восемь полных трёхсловных предложений по иллюстрации. В каждой карточке сохранены цвет, животное и действие; третье слово — глагол. Произносите всю фразу, затем вспоминайте только глагол: <code>रौति</code>, <code>धावति</code>, <code>गर्जति</code>, <code>पिबति</code>, <code>खादति</code>, <code>स्वपिति</code>, <code>पिपासति</code> и <code>मुष्णाति</code>. Картинки вырезаны по границам восьми рамок исходной иллюстрации.',
+  introEn: 'The twenty-first lesson has eight complete three-word sentences from an illustration. Every card keeps the colour, the animal and the action; the third word is the verb. Say the whole phrase, then recall the verb: <code>rauti</code>, <code>dhāvati</code>, <code>garjati</code>, <code>pibati</code>, <code>khādati</code>, <code>svapiti</code>, <code>pipāsati</code> and <code>muṣṇāti</code>. The pictures are separate crops of the eight frames in the supplied illustration.',
   aim: {
     ru: {
-      main: 'Ввести и отработать восемь полных предложений с глаголами на материале Панчатантра, запоминая форму глагола в контексте.',
+      main: 'Ввести и отработать восемь полных предложений с глаголами, запоминая форму глагола в контексте.',
       subs: [
         'Вспоминать глагол в третьем слове: रौति, धावति, गर्जति, पिबति.',
         'Вспоминать глагол в третьем слове: खादति, स्वपिति, पिपासति, मुष्णाति.',
@@ -204,7 +204,7 @@ SAL.registerLesson({
       ]
     },
     en: {
-      main: 'To introduce and practise eight complete sentences with verbs from the Pañcatantra in the context of describing animal actions.',
+      main: 'To introduce and practise eight complete sentences with verbs in the context of describing animal actions.',
       subs: [
         'To recall the third-word verb forms: rauti, dhāvati, garjati, pibati.',
         'To recall the third-word verb forms: khādati, svapiti, pipāsati, muṣṇāti.',
@@ -251,7 +251,7 @@ SAL.registerLesson({
   hotspots: {
     figures: [
       {
-        key: 'panchatantra-verbs',
+        key: 'verbs-figure',
         captionRu: 'Восемь сцен: цвет, животное и глагол',
         captionEn: 'Eight scenes: colour, animal and verb',
         viewBox: '0 0 320 220',

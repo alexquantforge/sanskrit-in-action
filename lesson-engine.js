@@ -870,9 +870,9 @@ var SAL = (window.SAL = window.SAL || {});
     L11: { ru: 'Урок 17: Десятки 60–100', en: 'Lesson 17: Tens 60–100' },
     LAN: { ru: 'Урок 18: Цветные животные Бхагаватам', en: 'Lesson 18: Coloured Beasts of the Bhāgavata' },
     PAN: { ru: 'Урок 19: Животные Панчатантра', en: 'Lesson 19: Animals of the Pañcatantra' },
-    PAN2: { ru: 'Урок 20: Животные Панчатантра — 2', en: 'Lesson 20: Animals of the Pañcatantra — 2' },
-    PAN3: { ru: 'Урок 21: Глаголы Панчатантра — 3', en: 'Lesson 21: Verbs of the Pañcatantra — 3' },
-    PAN4: { ru: 'Урок 22: Фрукты Панчатантра — 4', en: 'Lesson 22: Fruits of the Pañcatantra — 4' }
+    PAN2: { ru: 'Урок 20: Животные — 2', en: 'Lesson 20: Animals — 2' },
+    PAN3: { ru: 'Урок 21: Глаголы — 3', en: 'Lesson 21: Verbs — 3' },
+    PAN4: { ru: 'Урок 22: Фрукты — 4', en: 'Lesson 22: Fruits — 4' }
   };
   /* every lesson of the site in one list: the engine lessons + the standalone 12-word one */
   function navRows() {
