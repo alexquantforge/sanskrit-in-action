@@ -84,6 +84,7 @@ sanskrit-in-action/
 ├── lesson-panch20.js # Lesson 20 · Animals — 2: eight colour + animal phrases
 ├── lesson-panch21.js # Lesson 21 · Verbs — 3: eight colour + animal + verb phrases
 ├── lesson-panch22.js # Lesson 22 · Fruits — 4: eight two-word colour + fruit phrases
+├── lesson-panch23.js # Lesson 23 · Vegetables — 5: eight two-word colour + vegetable phrases
 ├── games-extra.js    # 19 extra practice games (solo / pair / word grids), registered via SAL.addGame()
 ├── .nojekyll         # Direct static asset serving on GitHub Pages
 └── README.md         # Project documentation
